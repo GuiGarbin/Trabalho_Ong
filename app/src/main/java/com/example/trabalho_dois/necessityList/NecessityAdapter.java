@@ -19,11 +19,13 @@ public class NecessityAdapter extends RecyclerView.Adapter<NecessityAdapter.Nece
 
     private Context context;
     private List<Necessity> necessityList;
+    private ClickListenerNecessity listenerNecessity;
     private final SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
 
-    public NecessityAdapter(Context context, List<Necessity> list){
+    public NecessityAdapter(Context context, List<Necessity> list, ClickListenerNecessity listenerNecessity){
         this.context = context;
         this.necessityList = list;
+        this.listenerNecessity = listenerNecessity;
     }
 
     @NonNull
@@ -40,6 +42,12 @@ public class NecessityAdapter extends RecyclerView.Adapter<NecessityAdapter.Nece
         String dateTextString = dateFormat.format(necessity.getDate());
         holder.date.setText(dateTextString);
         holder.urgencyLevel.setText(String.valueOf(necessity.getUrgencyLevel()));
+
+        holder.itemView.setOnClickListener(v -> {
+            if (listenerNecessity != null) {
+                listenerNecessity.onClickListenerNecessity(holder.getBindingAdapterPosition());
+            }
+        });
     }
 
     @Override

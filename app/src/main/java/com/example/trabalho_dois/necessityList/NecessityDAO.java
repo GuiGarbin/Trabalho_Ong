@@ -29,6 +29,9 @@ public interface NecessityDAO {
     @Query("SELECT * FROM necessity_table")
     List<Necessity> getAll();
 
+    @Query("SELECT * FROM necessity_table WHERE done = 0")
+    List<Necessity> getAllNeeded();
+
     @Query("DELETE FROM necessity_table")
     void deleteAll();
 

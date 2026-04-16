@@ -21,6 +21,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".admin.AdminActivity" />
+        <activity android:name=".necessityList.ActivityNecessity" />
     </application>
 
 </manifest>
