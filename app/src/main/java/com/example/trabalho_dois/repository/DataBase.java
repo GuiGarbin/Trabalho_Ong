@@ -10,7 +10,7 @@ import androidx.room.TypeConverters;
 import com.example.trabalho_dois.necessityList.Necessity;
 import com.example.trabalho_dois.necessityList.NecessityDAO;
 
-@Database(entities = {Necessity.class}, version = 2, exportSchema=false)
+@Database(entities = {Necessity.class}, version = 3, exportSchema=false)
 @TypeConverters({Converter.class})
 public abstract class DataBase extends RoomDatabase{
 

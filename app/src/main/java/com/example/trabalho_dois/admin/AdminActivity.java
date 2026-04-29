@@ -3,6 +3,7 @@ package com.example.trabalho_dois.admin;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.ImageButton;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -12,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.trabalho_dois.MainActivity;
 import com.example.trabalho_dois.R;
+import com.example.trabalho_dois.familiesList.ActivityFamiliesAdmin;
 import com.example.trabalho_dois.necessityList.ActivityNecessity;
 import com.example.trabalho_dois.necessityList.ClickListenerNecessity;
 import com.example.trabalho_dois.necessityList.Necessity;
@@ -28,6 +30,8 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
     private Button openNecessityList;
     private Button openDoneList;
     private Button historyNecessity;
+    private Button buttonFamilies;
+    private ImageButton buttonBack;
     private List<Necessity> necessityList = new ArrayList<>();
     private List<Necessity> necessityDoneList = new ArrayList<>();
     private NecessityAdapter necessityAdapter;
@@ -56,24 +60,24 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
 
     private void config(){
         addFalseData();
-        necessityList = DataBase.getInstance(this).necessityDAO().getFiveNeeded();
-        necessityAdapter = new NecessityAdapter(this,necessityList, this);
-        recyclerViewNeeded = findViewById(R.id.recycler_donation_needed);
-        recyclerViewNeeded.setAdapter(necessityAdapter);
-        recyclerViewNeeded.setLayoutManager(new LinearLayoutManager(this));
         configRecycler();
         configButton();
     }
 
     private void configRecycler(){
+        //configuracao dos itens necessarios
+        necessityList = DataBase.getInstance(this).necessityDAO().getFiveNeeded();
+        necessityAdapter = new NecessityAdapter(this,necessityList, this);
+        recyclerViewNeeded = findViewById(R.id.recycler_donation_needed);
+        recyclerViewNeeded.setAdapter(necessityAdapter);
+        recyclerViewNeeded.setLayoutManager(new LinearLayoutManager(this));
+
+        //configuracao dos itens ja feitos
         necessityDoneList = DataBase.getInstance(this).necessityDAO().getFiveDone();
         necessityDoneAdapter = new NecessityAdapter(this, necessityDoneList, this);
         recyclerViewDone = findViewById(R.id.recycler_donation_done);
         recyclerViewDone.setAdapter(necessityDoneAdapter);
         recyclerViewDone.setLayoutManager(new LinearLayoutManager(this));
-        recyclerViewDone.setOnClickListener(v-> {
-
-        });
     }
 
     private void configButton(){
@@ -82,11 +86,34 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
         openDoneList = findViewById(R.id.button_show_all_done);
 
         historyNecessity = findViewById(R.id.button_show_history);
+        historyNecessity.setOnClickListener(v-> {
+            Intent intent = new Intent(this, ActivityNecessity.class);
+            intent.putExtra("type", "HISTORY");
+            launcher.launch(intent);
+        });
+
+        buttonBack = findViewById(R.id.button_back_admin_activity);
+        buttonBack.setOnClickListener(v-> {
+            finish();
+        });
+
+        buttonFamilies = findViewById(R.id.button_families_accounts);
+        buttonFamilies.setOnClickListener(v-> {
+            Intent intent = new Intent(this, ActivityFamiliesAdmin.class);
+            launcher.launch(intent);
+        });
     }
 
     @Override
-    public void onClickListenerNecessity(int position) {
+    public void onClickListenerNecessity(Necessity necessity) {
         Intent intent = new Intent(this, ActivityNecessity.class);
+        intent.putExtra("selected_item", necessity);
+
+        if(necessity.isDone()){
+            intent.putExtra("type", "DONE");
+        } else {
+            intent.putExtra("type", "NEEDED");
+        }
         launcher.launch(intent);
     }
 

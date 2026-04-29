@@ -3,16 +3,18 @@ package com.example.trabalho_dois.necessityList;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+import java.io.Serializable;
 import java.util.Date;
 
 @Entity(tableName = "necessity_table")
-public class Necessity {
+public class Necessity implements Serializable {
     @PrimaryKey(autoGenerate = true)
     private int id;
     private String name;
     private Date date;
     private int urgencyLevel;
     private boolean done;
+    private int idFamily;
 
     public Necessity(String name, Date date, int urgencyLevel){
         this.name = name;
@@ -59,5 +61,13 @@ public class Necessity {
 
     public void setDone(boolean done) {
         this.done = done;
+    }
+
+    public int getIdFamily() {
+        return idFamily;
+    }
+
+    public void setIdFamily(int idFamily) {
+        this.idFamily = idFamily;
     }
 }

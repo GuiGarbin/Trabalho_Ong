@@ -45,7 +45,7 @@ public class NecessityAdapter extends RecyclerView.Adapter<NecessityAdapter.Nece
 
         holder.itemView.setOnClickListener(v -> {
             if (listenerNecessity != null) {
-                listenerNecessity.onClickListenerNecessity(holder.getBindingAdapterPosition());
+                listenerNecessity.onClickListenerNecessity(necessity);
             }
         });
     }

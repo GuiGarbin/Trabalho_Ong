@@ -22,6 +22,7 @@
         </activity>
         <activity android:name=".admin.AdminActivity" />
         <activity android:name=".necessityList.ActivityNecessity" />
+        <activity android:name=".familiesList.ActivityFamiliesAdmin" />
     </application>
 
 </manifest>

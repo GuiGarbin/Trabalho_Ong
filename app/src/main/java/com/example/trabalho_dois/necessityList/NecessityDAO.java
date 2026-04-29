@@ -32,6 +32,9 @@ public interface NecessityDAO {
     @Query("SELECT * FROM necessity_table WHERE done = 0")
     List<Necessity> getAllNeeded();
 
+    @Query("SELECT * FROM necessity_table WHERE done = 1")
+    List<Necessity> getAllDone();
+
     @Query("DELETE FROM necessity_table")
     void deleteAll();
 
