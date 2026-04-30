@@ -20,6 +20,9 @@ public interface FamiliesDAO {
     @Delete
     void delete(Families families);
 
+    @Query("SELECT * FROM families_table")
+    public List<Families> getFamilies();
+
     @Transaction
     @Query("SELECT * FROM families_table")
     public List<FamilyWithNecessities> getFamiliesWithNecessities();

@@ -22,6 +22,7 @@ import com.example.trabalho_dois.necessityList.NecessityAdapter;
 import com.example.trabalho_dois.repository.DataBase;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
@@ -131,6 +132,8 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
         DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 6", new Date(), 5));
         DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 7", new Date(), 5));
 
-        DataBase.getInstance(this).familiesDAO().insert(new Families("Souza", new ArrayList<>()));
+
+        List<String> nomes = new ArrayList<>(Arrays.asList("João Souza", "Maria Oliveira Souza", "Pedro Santos Souza"));
+        DataBase.getInstance(this).familiesDAO().insert(new Families("Souza", nomes));
     }
 }
