@@ -29,7 +29,7 @@ public interface NecessityDAO {
     @Query("SELECT * FROM necessity_table")
     List<Necessity> getAll();
 
-    @Query("SELECT * FROM necessity_table WHERE done = 0")
+    @Query("SELECT * FROM necessity_table WHERE done = 0 ORDER BY urgencyLevel DESC")
     List<Necessity> getAllNeeded();
 
     @Query("SELECT * FROM necessity_table WHERE done = 1")

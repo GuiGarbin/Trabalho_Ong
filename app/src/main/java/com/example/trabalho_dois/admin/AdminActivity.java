@@ -61,7 +61,6 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
     }
 
     private void config(){
-        addFalseData();
         configRecycler();
         configButton();
     }

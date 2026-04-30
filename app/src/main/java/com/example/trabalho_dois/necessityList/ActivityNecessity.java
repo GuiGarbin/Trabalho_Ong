@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageButton;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -25,10 +26,18 @@ public class ActivityNecessity extends AppCompatActivity implements ClickListene
     private List<Necessity> listNecessity = new ArrayList<>();
     private NecessityAdapter adapter;
     private FloatingActionButton addNecessity;
+    private ImageButton buttonBack;
     @Override
     protected void onCreate(Bundle savedIntanced){
         super.onCreate(savedIntanced);
         setContentView(R.layout.activity_necessity);
+        initializeLauncher();
+        configs();
+    }
+
+    @Override
+    protected void onResume(){
+        super.onResume();
         configs();
     }
 
@@ -45,6 +54,15 @@ public class ActivityNecessity extends AppCompatActivity implements ClickListene
 
     private void configuButtons(){
         addNecessity = findViewById(R.id.add_necessity);
+        addNecessity.setOnClickListener(v-> {
+            Intent intent = new Intent(this, AddNecessity.class);
+            launcher.launch(intent);
+        });
+
+        buttonBack = findViewById(R.id.button_back_activity_necessity);
+        buttonBack.setOnClickListener(v-> {
+            finish();
+        });
     }
 
     private void configs(){
@@ -57,6 +75,7 @@ public class ActivityNecessity extends AppCompatActivity implements ClickListene
             listNecessity = DataBase.getInstance(this).necessityDAO().getAllNeeded();
         } else if("HISTORY".equals(type)){
             listNecessity = DataBase.getInstance(this).necessityDAO().getAllDone();
+            addNecessity.setVisibility(View.GONE);
         }
         adapter = new NecessityAdapter(this, listNecessity, this);
         recyclerView = findViewById(R.id.recycler_full_necessity);
