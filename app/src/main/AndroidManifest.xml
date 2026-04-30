@@ -24,6 +24,7 @@
         <activity android:name=".necessityList.ActivityNecessity" />
         <activity android:name=".necessityList.AddNecessity" />
         <activity android:name=".familiesList.ActivityFamiliesAdmin" />
+        <activity android:name=".familiesList.AddFamily" />
     </application>
 
 </manifest>
