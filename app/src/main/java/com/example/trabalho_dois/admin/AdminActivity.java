@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.trabalho_dois.MainActivity;
 import com.example.trabalho_dois.R;
 import com.example.trabalho_dois.familiesList.ActivityFamiliesAdmin;
+import com.example.trabalho_dois.familiesList.Families;
 import com.example.trabalho_dois.necessityList.ActivityNecessity;
 import com.example.trabalho_dois.necessityList.ClickListenerNecessity;
 import com.example.trabalho_dois.necessityList.Necessity;
@@ -119,6 +120,7 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
 
     private void addFalseData(){
         DataBase.getInstance(this).necessityDAO().deleteAll();
+        DataBase.getInstance(this).familiesDAO().deleteAll();
         DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 1", new Date(), 3));
         DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 2", new Date(), 4));
         DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 3", new Date(), 1));
@@ -128,5 +130,7 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
         DataBase.getInstance(this).necessityDAO().insert(obj5);
         DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 6", new Date(), 5));
         DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 7", new Date(), 5));
+
+        DataBase.getInstance(this).familiesDAO().insert(new Families("Souza", new ArrayList<>()));
     }
 }
