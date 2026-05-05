@@ -37,10 +37,24 @@ public class AddNecessity extends AppCompatActivity {
     }
 
     private void saveNecessity(){
+        checkInfo();
         String name = necessityName.getText().toString();
         String urgencyS = urgencyLevel.getText().toString();
         int urgency = Integer.parseInt(urgencyS);
         Date data = new Date();
         DataBase.getInstance(this).necessityDAO().insert(new Necessity(name, data, urgency));
+    }
+
+    private void checkInfo(){
+        String name = necessityName.getText().toString();
+        String urgencyS = urgencyLevel.getText().toString();
+
+        if(name.isBlank()){
+            necessityName.setError("Campo obrigatorio");
+            necessityName.requestFocus();
+        } else if(urgencyS.isBlank()) {
+            urgencyLevel.setError("Campo obrigatorio");
+            urgencyLevel.requestFocus();
+        }
     }
 }

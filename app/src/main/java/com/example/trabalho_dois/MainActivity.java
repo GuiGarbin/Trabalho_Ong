@@ -9,6 +9,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.trabalho_dois.admin.AdminActivity;
+import com.example.trabalho_dois.donnor.DonnorActive;
 
 public class MainActivity extends AppCompatActivity {
     private Button adminButton;
@@ -36,7 +37,8 @@ public class MainActivity extends AppCompatActivity {
 
         donnorButton = findViewById(R.id.donor_profile);
         donnorButton.setOnClickListener(v-> {
-
+            Intent intent = new Intent(this, DonnorActive.class);
+            launcher.launch(intent);
         });
 
         beneficiaryButton = findViewById(R.id.beneficiary_profile);

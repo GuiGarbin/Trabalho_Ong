@@ -44,7 +44,20 @@ public class AddFamily extends AppCompatActivity {
         String name = familyName.getText().toString();
         String input = membersFamily.getText().toString();
         List<String> list = new ArrayList<>(Arrays.asList(input.split("\\s*,\\s*")));
-
+        checkInfo();
         DataBase.getInstance(this).familiesDAO().insert(new Families(name, list));
+    }
+
+    private void checkInfo(){
+        String name = familyName.getText().toString();
+        String input = membersFamily.getText().toString();
+
+        if(name.isBlank()){
+            familyName.setError("Campo obrigatorio");
+            familyName.requestFocus();
+        } else if(input.isBlank()) {
+            membersFamily.setError("Campo obrigatorio");
+            membersFamily.requestFocus();
+        }
     }
 }

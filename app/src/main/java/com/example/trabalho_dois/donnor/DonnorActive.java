@@ -1,0 +1,72 @@
+package com.example.trabalho_dois.donnor;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.TextView;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.trabalho_dois.MainActivity;
+import com.example.trabalho_dois.R;
+import com.example.trabalho_dois.donnor.donation.Donation;
+import com.example.trabalho_dois.necessityList.ClickListenerNecessity;
+import com.example.trabalho_dois.necessityList.Necessity;
+import com.example.trabalho_dois.necessityList.NecessityAdapter;
+import com.example.trabalho_dois.repository.DataBase;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class DonnorActive extends AppCompatActivity implements ClickListenerNecessity {
+    private ActivityResultLauncher<Intent> launcher;
+    private RecyclerView recyclerHistory;
+    private RecyclerView recyclerViewNeeds;
+    private TextView donnorName;
+    private FloatingActionButton buttonAddDonation;
+    private List<Necessity> necessityList = new ArrayList<>();
+    private NecessityAdapter necessityAdapter;
+    private List<Donation> donationList = new ArrayList<>();
+
+    @Override
+    protected void onCreate(Bundle savedInstance){
+        super.onCreate(savedInstance);
+        setContentView(R.layout.donnor_activity);
+        initializeLauncher();
+        config();
+    }
+
+    private void initializeLauncher(){
+        launcher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result-> {
+                    if(result.getResultCode()== MainActivity.RESULT_OK){
+
+                    }
+                }
+        );
+    }
+
+    private void config(){
+        configRecycler();
+    }
+
+    private void configRecycler(){
+        //configuracao dos itens necessarios
+        necessityList = DataBase.getInstance(this).necessityDAO().getFiveNeeded();
+        necessityAdapter = new NecessityAdapter(this,necessityList, this);
+        recyclerViewNeeds = findViewById(R.id.recycler_necessity_donation);
+        recyclerViewNeeds.setAdapter(necessityAdapter);
+        recyclerViewNeeds.setLayoutManager(new LinearLayoutManager(this));
+
+    }
+
+    @Override
+    public void onClickListenerNecessity(Necessity necessity) {
+
+    }
+}
