@@ -25,6 +25,8 @@
         <activity android:name=".necessityList.AddNecessity" />
         <activity android:name=".familiesList.ActivityFamiliesAdmin" />
         <activity android:name=".familiesList.AddFamily" />
+        <activity android:name=".donnor.DonnorActive" />
+        <activity android:name=".donnor.donation.AddDonation" />
     </application>
 
 </manifest>

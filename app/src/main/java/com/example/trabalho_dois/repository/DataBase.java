@@ -7,17 +7,20 @@ import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 
+import com.example.trabalho_dois.donnor.donation.Donation;
+import com.example.trabalho_dois.donnor.donation.DonationDAO;
 import com.example.trabalho_dois.familiesList.Families;
 import com.example.trabalho_dois.familiesList.FamiliesDAO;
 import com.example.trabalho_dois.necessityList.Necessity;
 import com.example.trabalho_dois.necessityList.NecessityDAO;
 
-@Database(entities = {Necessity.class, Families.class}, version = 5, exportSchema=false)
+@Database(entities = {Necessity.class, Families.class, Donation.class}, version = 7, exportSchema=false)
 @TypeConverters({Converter.class})
 public abstract class DataBase extends RoomDatabase{
 
     public abstract NecessityDAO necessityDAO();
     public abstract FamiliesDAO familiesDAO();
+    public abstract DonationDAO donationDAO();
 
     private static DataBase INSTANCE;
 

@@ -23,12 +23,12 @@ public class AddNecessity extends AppCompatActivity {
     }
 
     private void configs(){
-        confiButton();
+        configButton();
         necessityName = findViewById(R.id.edit_text_add_necessity);
         urgencyLevel = findViewById(R.id.edit_text_add_urgency_level);
     }
 
-    private void confiButton(){
+    private void configButton(){
         buttonSave = findViewById(R.id.button_save_necessity);
         buttonSave.setOnClickListener(v-> {
             saveNecessity();

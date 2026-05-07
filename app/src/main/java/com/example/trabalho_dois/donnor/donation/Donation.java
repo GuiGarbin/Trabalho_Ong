@@ -1,4 +1,62 @@
 package com.example.trabalho_dois.donnor.donation;
 
-public class Donation {
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+import java.io.Serializable;
+import java.util.Date;
+
+@Entity(tableName = "donation_table")
+public class Donation implements Serializable {
+    @PrimaryKey(autoGenerate = true)
+    private int id;
+    private String name;
+    private Date date;
+    private int quantity;
+    private int status;
+
+    public Donation(String name, int quantity) {
+        this.name = name;
+        this.quantity = quantity;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Date getDate() {
+        return date;
+    }
+
+    public void setDate(Date date) {
+        this.date = date;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
+    public int getStatus() {
+        return status;
+    }
+
+    public void setStatus(int status) {
+        this.status = status;
+    }
 }
