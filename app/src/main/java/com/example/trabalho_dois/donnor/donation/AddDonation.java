@@ -31,6 +31,7 @@ public class AddDonation extends AppCompatActivity {
         buttonSave = findViewById(R.id.button_save_donation);
         buttonSave.setOnClickListener(v->{
             saveDonation();
+            setResult(RESULT_OK);
             finish();
         });
     }

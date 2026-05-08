@@ -36,6 +36,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:hint="quantidade"
+        android:inputType="number"
         android:textColorHint="@color/gray"
         />
 

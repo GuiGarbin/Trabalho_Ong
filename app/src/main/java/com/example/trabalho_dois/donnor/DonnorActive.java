@@ -2,6 +2,7 @@ package com.example.trabalho_dois.donnor;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -31,6 +32,7 @@ public class DonnorActive extends AppCompatActivity implements ClickListenerNece
     private RecyclerView recyclerViewNeeds;
     private TextView donnorName;
     private FloatingActionButton buttonAddDonation;
+    private ImageButton buttonBack;
     private List<Necessity> necessityList = new ArrayList<>();
     private NecessityAdapter necessityAdapter;
     private List<Donation> donationList = new ArrayList<>();
@@ -49,7 +51,7 @@ public class DonnorActive extends AppCompatActivity implements ClickListenerNece
                 new ActivityResultContracts.StartActivityForResult(),
                 result-> {
                     if(result.getResultCode()== MainActivity.RESULT_OK){
-
+                        config();
                     }
                 }
         );
@@ -83,6 +85,13 @@ public class DonnorActive extends AppCompatActivity implements ClickListenerNece
             Intent intent = new Intent(this, AddDonation.class);
             launcher.launch(intent);
         });
+
+        buttonBack = findViewById(R.id.button_back_donnor);
+        buttonBack.setOnClickListener(v-> {
+            finish();
+        });
+
+
     }
 
     @Override

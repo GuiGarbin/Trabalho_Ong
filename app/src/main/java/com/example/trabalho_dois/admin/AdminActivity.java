@@ -16,6 +16,7 @@ import com.example.trabalho_dois.R;
 import com.example.trabalho_dois.familiesList.ActivityFamiliesAdmin;
 import com.example.trabalho_dois.familiesList.Families;
 import com.example.trabalho_dois.necessityList.ActivityNecessity;
+import com.example.trabalho_dois.necessityList.AddNecessity;
 import com.example.trabalho_dois.necessityList.ClickListenerNecessity;
 import com.example.trabalho_dois.necessityList.Necessity;
 import com.example.trabalho_dois.necessityList.NecessityAdapter;
@@ -46,6 +47,12 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
         super.onCreate(savedInstance);
         setContentView(R.layout.admin_activity);
         initializeLauncher();
+        config();
+    }
+
+    @Override
+    protected void onResume(){
+        super.onResume();
         config();
     }
 
@@ -83,7 +90,10 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
 
     private void configButton(){
         openNecessityList = findViewById(R.id.button_open_necessity);
-
+        openNecessityList.setOnClickListener(v-> {
+            Intent intent = new Intent(this, AddNecessity.class);
+            launcher.launch(intent);
+        });
         openDoneList = findViewById(R.id.button_show_all_done);
 
         historyNecessity = findViewById(R.id.button_show_history);

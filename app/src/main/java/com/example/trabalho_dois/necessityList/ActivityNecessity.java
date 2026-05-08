@@ -45,8 +45,8 @@ public class ActivityNecessity extends AppCompatActivity implements ClickListene
         launcher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result-> {
-                    if(result.getResultCode()== MainActivity.RESULT_OK){
-
+                    if(result.getResultCode()== AddNecessity.RESULT_OK){
+                        configs();
                     }
                 }
         );
