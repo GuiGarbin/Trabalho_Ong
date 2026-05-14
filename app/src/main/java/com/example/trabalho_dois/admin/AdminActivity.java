@@ -120,11 +120,6 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
         Intent intent = new Intent(this, ActivityNecessity.class);
         intent.putExtra("selected_item", necessity);
 
-        if(necessity.isDone()){
-            intent.putExtra("type", "DONE");
-        } else {
-            intent.putExtra("type", "NEEDED");
-        }
         launcher.launch(intent);
     }
 
@@ -136,7 +131,7 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
         DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 3", new Date(), 1));
         DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 4", new Date(), 5));
         Necessity obj5 = new Necessity("obj 5", new Date(), 5);
-        obj5.setDone(true);
+        obj5.setStatus(3);
         DataBase.getInstance(this).necessityDAO().insert(obj5);
         DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 6", new Date(), 5));
         DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 7", new Date(), 5));

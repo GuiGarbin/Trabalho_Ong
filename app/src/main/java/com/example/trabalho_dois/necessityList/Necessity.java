@@ -13,14 +13,15 @@ public class Necessity implements Serializable {
     private String name;
     private Date date;
     private int urgencyLevel;
-    private boolean done;
+    //0=requerido, 1=aceito, 2=enviado, 3=finalizado
+    private int status;
     private int idFamily;
 
     public Necessity(String name, Date date, int urgencyLevel){
         this.name = name;
         this.date = date;
         this.urgencyLevel = urgencyLevel;
-        this.done = false;
+        this.status = 0;
     }
 
     public int getId() {
@@ -55,12 +56,12 @@ public class Necessity implements Serializable {
         this.urgencyLevel = urgencyLevel;
     }
 
-    public boolean isDone() {
-        return done;
+    public int getStatus() {
+        return status;
     }
 
-    public void setDone(boolean done) {
-        this.done = done;
+    public void setStatus(int status) {
+        this.status = status;
     }
 
     public int getIdFamily() {

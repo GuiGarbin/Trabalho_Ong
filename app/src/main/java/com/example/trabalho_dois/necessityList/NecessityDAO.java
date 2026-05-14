@@ -19,20 +19,26 @@ public interface NecessityDAO {
     @Delete
     void delete(Necessity necessity);
 
-    @Query("SELECT * FROM necessity_table WHERE done=0 ORDER BY urgencyLevel DESC LIMIT 5")
+    @Query("SELECT * FROM necessity_table WHERE status=0 ORDER BY urgencyLevel DESC LIMIT 5")
+    List<Necessity> getFiveAsked();
+
+    @Query("SELECT * FROM necessity_table WHERE status=1 ORDER BY urgencyLevel DESC LIMIT 5")
     List<Necessity> getFiveNeeded();
 
-    @Query("SELECT * FROM necessity_table WHERE done=1 ORDER BY date DESC LIMIT 5")
+    @Query("SELECT * FROM necessity_table WHERE status=2 ORDER BY urgencyLevel DESC LIMIT 5")
+    List<Necessity> getFiveWaitingReceived();
+
+    @Query("SELECT * FROM necessity_table WHERE status=3 ORDER BY date DESC LIMIT 5")
     List<Necessity> getFiveDone();
 
 
     @Query("SELECT * FROM necessity_table")
     List<Necessity> getAll();
 
-    @Query("SELECT * FROM necessity_table WHERE done = 0 ORDER BY urgencyLevel DESC")
+    @Query("SELECT * FROM necessity_table WHERE status = 0 ORDER BY urgencyLevel DESC")
     List<Necessity> getAllNeeded();
 
-    @Query("SELECT * FROM necessity_table WHERE done = 1")
+    @Query("SELECT * FROM necessity_table WHERE status = 1")
     List<Necessity> getAllDone();
 
     @Query("DELETE FROM necessity_table")
