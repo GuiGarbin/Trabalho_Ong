@@ -28,6 +28,7 @@
         <activity android:name=".donnor.DonnorActive" />
         <activity android:name=".donnor.donation.AddDonation" />
         <activity android:name=".user.LoginActivity"/>
+        <activity android:name=".user.CreateProfileActivity"/>
     </application>
 
 </manifest>

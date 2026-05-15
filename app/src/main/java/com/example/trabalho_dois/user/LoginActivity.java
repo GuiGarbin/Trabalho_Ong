@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -36,6 +37,7 @@ public class LoginActivity extends AppCompatActivity {
         login = findViewById(R.id.button_login);
         login.setOnClickListener(v -> log());
     }
+
 
     private void log() {
         String inputEmail = email.getText().toString().trim();

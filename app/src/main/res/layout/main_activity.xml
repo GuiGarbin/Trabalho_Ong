@@ -12,50 +12,38 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        android:text="Selecione o seu perfil"
+        android:text="Bem vindo ao AppDoa"
         android:textColor="@color/white"
         android:textSize="24dp"
         android:layout_margin="12dp"
         />
 
     <Button
-        android:id="@+id/admin_profile"
+        android:id="@+id/button_have_login"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:backgroundTint="@color/black"
-        android:text="Admin"
+        android:text="Ja possuo conta"
         android:textColor="@color/white"
         app:layout_constraintTop_toBottomOf="@id/select_profile_main"
-        app:layout_constraintBottom_toTopOf="@id/donor_profile"
+        app:layout_constraintBottom_toTopOf="@id/button_create_profile"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         />
 
     <Button
-        android:id="@+id/donor_profile"
+        android:id="@+id/button_create_profile"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:backgroundTint="@color/black"
-        android:text="Donor"
+        android:text="Criar cadastro"
         android:textColor="@color/white"
-        app:layout_constraintTop_toBottomOf="@id/admin_profile"
-        app:layout_constraintBottom_toTopOf="@id/beneficiary_profile"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        />
-
-    <Button
-        android:id="@+id/beneficiary_profile"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@color/black"
-        android:text="beneficiado"
-        android:textColor="@color/white"
-        app:layout_constraintTop_toBottomOf="@id/donor_profile"
+        app:layout_constraintTop_toBottomOf="@id/button_have_login"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         />
+
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -19,9 +19,8 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 public class MainActivity extends AppCompatActivity {
-    private Button adminButton;
-    private Button donnorButton;
-    private Button beneficiaryButton;
+    private Button doLogin;
+    private Button createProfile;
     ActivityResultLauncher<Intent> launcher;
     @Override
     protected void onCreate(Bundle instancedSaved){
@@ -34,10 +33,8 @@ public class MainActivity extends AppCompatActivity {
 
     private void test() {
         new Thread(() -> {
-            // 1. Limpa todos os usuários antigos para evitar conflitos de Hash
             DataBase.getInstance(this).userDao().deleteAll();
 
-            // 2. Define a senha de teste e gera o Hash SHA-256
             String senhaTeste = "12345";
             String passwordHashed = "";
 
@@ -51,14 +48,12 @@ public class MainActivity extends AppCompatActivity {
                 e.printStackTrace();
             }
 
-            // 3. Cria o usuário Guilherme como ADMIN (role 1) com a senha HASHEADA
             User userTest = new User("gui", 1, "gui@gui", passwordHashed);
             DataBase.getInstance(this).userDao().insert(userTest);
 
-            // 4. Volta para a Main Thread para abrir a LoginActivity
             runOnUiThread(() -> {
                 Intent intent = new Intent(this, LoginActivity.class);
-                startActivity(intent); // Use startActivity se não precisar de retorno específico
+                startActivity(intent);
             });
         }).start();
     }
@@ -68,21 +63,18 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void configButton(){
-        adminButton = findViewById(R.id.admin_profile);
-        adminButton.setOnClickListener(v-> {
-            Intent intent = new Intent(this, AdminActivity.class);
+        doLogin = findViewById(R.id.button_have_login);
+        doLogin.setOnClickListener(v-> {
+            Intent intent = new Intent(this, LoginActivity.class);
+            intent.putExtra("type", "login");
             launcher.launch(intent);
         });
 
-        donnorButton = findViewById(R.id.donor_profile);
-        donnorButton.setOnClickListener(v-> {
-            Intent intent = new Intent(this, DonnorActive.class);
+        createProfile = findViewById(R.id.button_create_profile);
+        createProfile.setOnClickListener(v-> {
+            Intent intent = new Intent(this, LoginActivity.class);
+            intent.putExtra("type", "create");
             launcher.launch(intent);
-        });
-
-        beneficiaryButton = findViewById(R.id.beneficiary_profile);
-        beneficiaryButton.setOnClickListener(v-> {
-
         });
     }
 
