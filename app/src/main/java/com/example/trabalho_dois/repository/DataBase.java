@@ -13,14 +13,17 @@ import com.example.trabalho_dois.familiesList.Families;
 import com.example.trabalho_dois.familiesList.FamiliesDAO;
 import com.example.trabalho_dois.necessityList.Necessity;
 import com.example.trabalho_dois.necessityList.NecessityDAO;
+import com.example.trabalho_dois.user.User;
+import com.example.trabalho_dois.user.UserDAO;
 
-@Database(entities = {Necessity.class, Families.class, Donation.class}, version = 7, exportSchema=false)
+@Database(entities = {Necessity.class, Families.class, Donation.class, User.class}, version = 8, exportSchema=false)
 @TypeConverters({Converter.class})
 public abstract class DataBase extends RoomDatabase{
 
     public abstract NecessityDAO necessityDAO();
     public abstract FamiliesDAO familiesDAO();
     public abstract DonationDAO donationDAO();
+    public abstract UserDAO userDao();
 
     private static DataBase INSTANCE;
 
