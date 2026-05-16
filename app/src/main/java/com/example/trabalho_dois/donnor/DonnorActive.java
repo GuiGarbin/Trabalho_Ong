@@ -58,6 +58,9 @@ public class DonnorActive extends AppCompatActivity implements ClickListenerNece
     }
 
     private void config(){
+        String name = getIntent().getStringExtra("name");
+        donnorName=findViewById(R.id.welcome_donnor_name);
+        donnorName.setText(name);
         configRecycler();
         configButton();
     }

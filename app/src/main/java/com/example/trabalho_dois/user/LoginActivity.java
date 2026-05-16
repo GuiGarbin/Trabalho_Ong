@@ -88,7 +88,7 @@ public class LoginActivity extends AppCompatActivity {
                     Toast.makeText(this, "Perfil de acesso inválido", Toast.LENGTH_SHORT).show();
                     return;
             }
-
+            intent.putExtra("name", user.getName());
             startActivity(intent);
             finish();
         } else {

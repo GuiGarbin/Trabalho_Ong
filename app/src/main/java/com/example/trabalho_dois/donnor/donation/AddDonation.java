@@ -30,7 +30,7 @@ public class AddDonation extends AppCompatActivity {
     private void configButton(){
         buttonSave = findViewById(R.id.button_save_donation);
         buttonSave.setOnClickListener(v->{
-            new Thread(this::saveDonation);
+            saveDonation();
             setResult(RESULT_OK);
             finish();
         });

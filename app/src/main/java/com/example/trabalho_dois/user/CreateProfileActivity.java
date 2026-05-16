@@ -53,11 +53,9 @@ public class CreateProfileActivity extends AppCompatActivity {
     private void configButton(){
         buttonCreateAccount=findViewById(R.id.button_save_profile);
         buttonCreateAccount.setOnClickListener(v-> {
-            new Thread(() -> {
-                if(checkInfo()){
-                    saveProfile();
-                }
-            });
+            if(checkInfo()){
+                saveProfile();
+            }
             finish();
         });
     }
@@ -66,17 +64,8 @@ public class CreateProfileActivity extends AppCompatActivity {
         String name = nameEditText.getText().toString().trim();
         String email = emailEditText.getText().toString().trim();
         String password = passwordEditText.getText().toString().trim();
-        String passwordHashed = "";
+
         int typeUser;
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] hash = digest.digest(password.getBytes(StandardCharsets.UTF_8));
-            StringBuilder hexString = new StringBuilder();
-            for (byte b : hash) { hexString.append(String.format("%02x", b)); }
-            passwordHashed = hexString.toString();
-        } catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
-        }
         boolean donnor = donnorCheckbox.isChecked();
         if(donnor){
             typeUser = 2;
@@ -84,8 +73,23 @@ public class CreateProfileActivity extends AppCompatActivity {
             typeUser=3;
         }
 
-        User user = new User(name, typeUser, email, passwordHashed);
-        DataBase.getInstance(this).userDao().insert(user);
+        new Thread(()-> {
+            String passwordHashed = "";
+            try {
+                MessageDigest digest = MessageDigest.getInstance("SHA-256");
+                byte[] hash = digest.digest(password.getBytes(StandardCharsets.UTF_8));
+                StringBuilder hexString = new StringBuilder();
+                for (byte b : hash) { hexString.append(String.format("%02x", b)); }
+                passwordHashed = hexString.toString();
+            } catch (NoSuchAlgorithmException e) {
+                e.printStackTrace();
+            }
+
+
+            User user = new User(name, typeUser, email, passwordHashed);
+            DataBase.getInstance(this).userDao().insert(user);
+        }).start();
+
     }
 
     private boolean checkInfo(){
