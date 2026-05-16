@@ -35,7 +35,7 @@ public class AddFamily extends AppCompatActivity {
     private void confiButton(){
         buttonSave = findViewById(R.id.button_save_family);
         buttonSave.setOnClickListener(v-> {
-            saveFamily();
+            new Thread(this::saveFamily);
             finish();
         });
     }

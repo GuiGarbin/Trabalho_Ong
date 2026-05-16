@@ -31,7 +31,7 @@ public class AddNecessity extends AppCompatActivity {
     private void confiButton(){
         buttonSave = findViewById(R.id.button_save_necessity);
         buttonSave.setOnClickListener(v-> {
-            saveNecessity();
+            new Thread(this::saveNecessity);
             setResult(RESULT_OK);
             finish();
         });

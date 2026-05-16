@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.trabalho_dois.admin.AdminActivity;
 import com.example.trabalho_dois.donnor.DonnorActive;
 import com.example.trabalho_dois.repository.DataBase;
+import com.example.trabalho_dois.user.CreateProfileActivity;
 import com.example.trabalho_dois.user.LoginActivity;
 import com.example.trabalho_dois.user.User;
 
@@ -28,7 +29,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.main_activity);
         initializeLauncher();
         config();
-        test();
+        //test();
     }
 
     private void test() {
@@ -72,7 +73,7 @@ public class MainActivity extends AppCompatActivity {
 
         createProfile = findViewById(R.id.button_create_profile);
         createProfile.setOnClickListener(v-> {
-            Intent intent = new Intent(this, LoginActivity.class);
+            Intent intent = new Intent(this, CreateProfileActivity.class);
             intent.putExtra("type", "create");
             launcher.launch(intent);
         });

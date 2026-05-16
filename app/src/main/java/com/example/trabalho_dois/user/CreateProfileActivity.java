@@ -53,9 +53,12 @@ public class CreateProfileActivity extends AppCompatActivity {
     private void configButton(){
         buttonCreateAccount=findViewById(R.id.button_save_profile);
         buttonCreateAccount.setOnClickListener(v-> {
-            if(checkInfo()){
-                saveProfile();
-            }
+            new Thread(() -> {
+                if(checkInfo()){
+                    saveProfile();
+                }
+            });
+            finish();
         });
     }
 
