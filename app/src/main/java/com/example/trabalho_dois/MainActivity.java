@@ -36,7 +36,7 @@ public class MainActivity extends AppCompatActivity {
         new Thread(() -> {
             DataBase.getInstance(this).userDao().deleteAll();
 
-            String senhaTeste = "12345";
+            String senhaTeste = "admin";
             String passwordHashed = "";
 
             try {
@@ -49,7 +49,7 @@ public class MainActivity extends AppCompatActivity {
                 e.printStackTrace();
             }
 
-            User userTest = new User("gui", 1, "gui@gui", passwordHashed);
+            User userTest = new User("gui", 1, "admin", passwordHashed);
             DataBase.getInstance(this).userDao().insert(userTest);
 
             runOnUiThread(() -> {

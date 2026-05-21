@@ -24,7 +24,6 @@
         android:text="Bem vindo: "
         android:textSize="24dp"
         android:textColor="@color/white"
-        android:padding="8dp"
         />
 
     <TextView
@@ -36,7 +35,6 @@
         android:text="Fulano"
         android:textSize="24dp"
         android:textColor="@color/white"
-        android:padding="8dp"
         />
 
     <TextView

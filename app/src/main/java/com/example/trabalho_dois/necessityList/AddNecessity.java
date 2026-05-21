@@ -31,14 +31,15 @@ public class AddNecessity extends AppCompatActivity {
     private void confiButton(){
         buttonSave = findViewById(R.id.button_save_necessity);
         buttonSave.setOnClickListener(v-> {
-            saveNecessity();
+            if(checkInfo()){
+                saveNecessity();
+            }
             setResult(RESULT_OK);
             finish();
         });
     }
 
     private void saveNecessity(){
-        checkInfo();
         String name = necessityName.getText().toString();
         String urgencyS = urgencyLevel.getText().toString();
         int urgency = Integer.parseInt(urgencyS);
@@ -46,16 +47,20 @@ public class AddNecessity extends AppCompatActivity {
         DataBase.getInstance(this).necessityDAO().insert(new Necessity(name, data, urgency));
     }
 
-    private void checkInfo(){
+    private boolean checkInfo(){
         String name = necessityName.getText().toString();
         String urgencyS = urgencyLevel.getText().toString();
 
         if(name.isBlank()){
             necessityName.setError("Campo obrigatorio");
             necessityName.requestFocus();
+            return false;
         } else if(urgencyS.isBlank()) {
             urgencyLevel.setError("Campo obrigatorio");
             urgencyLevel.requestFocus();
+            return false;
         }
+
+        return true;
     }
 }

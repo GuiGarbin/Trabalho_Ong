@@ -83,6 +83,7 @@ public class LoginActivity extends AppCompatActivity {
                     break;
                 case 3:
                     intent = new Intent(this, BeneficiaryActivity.class);
+                    intent.putExtra("id", user.getId());
                     break;
                 default:
                     Toast.makeText(this, "Perfil de acesso inválido", Toast.LENGTH_SHORT).show();

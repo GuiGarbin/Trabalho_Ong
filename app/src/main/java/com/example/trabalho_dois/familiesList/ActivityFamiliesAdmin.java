@@ -19,7 +19,7 @@ import java.util.List;
 
 public class ActivityFamiliesAdmin extends AppCompatActivity {
     private ActivityResultLauncher<Intent> launcher;
-    private List<Families> familiesList = new ArrayList<>();
+    private List<Families> familiesList;
     private RecyclerView recyclerView;
     private FamiliesAdapter familiesAdapter;
     private FloatingActionButton buttonAddFamily;
@@ -32,9 +32,18 @@ public class ActivityFamiliesAdmin extends AppCompatActivity {
     }
 
     @Override
-    protected void onResume(){
+    protected void onResume() {
         super.onResume();
-        configs();
+        new Thread(() -> {
+            List<Families> updatedList = DataBase.getInstance(this).familiesDAO().getFamilies();
+            runOnUiThread(() -> {
+                familiesList.clear();
+                if (updatedList != null) {
+                    familiesList.addAll(updatedList);
+                }
+                familiesAdapter.notifyDataSetChanged();
+            });
+        }).start();
     }
 
     private void initializeLauncher(){
@@ -49,8 +58,7 @@ public class ActivityFamiliesAdmin extends AppCompatActivity {
     }
 
     private void configs(){
-
-        familiesList = DataBase.getInstance(this).familiesDAO().getFamilies();
+        familiesList  = new ArrayList<>();
         familiesAdapter = new FamiliesAdapter(this, familiesList);
         recyclerView = findViewById(R.id.families_recycler);
         recyclerView.setAdapter(familiesAdapter);

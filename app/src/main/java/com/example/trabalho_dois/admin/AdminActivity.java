@@ -46,6 +46,7 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
     protected void onCreate(Bundle savedInstance) {
         super.onCreate(savedInstance);
         setContentView(R.layout.admin_activity);
+        addFalseData();
         initializeLauncher();
         config();
     }

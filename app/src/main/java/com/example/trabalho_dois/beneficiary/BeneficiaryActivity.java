@@ -1,5 +1,6 @@
 package com.example.trabalho_dois.beneficiary;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -48,6 +49,9 @@ public class BeneficiaryActivity extends AppCompatActivity implements ClickListe
         recyclerViewSolicitation = findViewById(R.id.recycler_donation_beneficiary);
         recyclerViewSolicitation.setAdapter(necessityAdapter);
         recyclerViewSolicitation.setLayoutManager(new LinearLayoutManager(this));
+
+        beneficiaryName=findViewById(R.id.beneficiary_name);
+        beneficiaryName.setText(getIntent().getStringExtra("name"));
     }
 
 

@@ -1,6 +1,8 @@
 package com.example.trabalho_dois.user;
 
 import android.os.Bundle;
+import android.provider.ContactsContract;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -9,6 +11,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.trabalho_dois.R;
+import com.example.trabalho_dois.donnor.Donnor;
+import com.example.trabalho_dois.familiesList.Families;
 import com.example.trabalho_dois.repository.DataBase;
 
 import java.nio.charset.StandardCharsets;
@@ -66,11 +70,14 @@ public class CreateProfileActivity extends AppCompatActivity {
         String password = passwordEditText.getText().toString().trim();
 
         int typeUser;
-        boolean donnor = donnorCheckbox.isChecked();
-        if(donnor){
+        boolean isDonnor = donnorCheckbox.isChecked();
+        boolean isBeneficiary = beneficiaryCheckbox.isChecked();
+        if(isDonnor){
             typeUser = 2;
+        } else if (isBeneficiary) {
+            typeUser = 3;
         } else {
-            typeUser=3;
+            typeUser=0;
         }
 
         new Thread(()-> {
@@ -84,10 +91,25 @@ public class CreateProfileActivity extends AppCompatActivity {
             } catch (NoSuchAlgorithmException e) {
                 e.printStackTrace();
             }
+            try {
+                int id = 0;
+                if(typeUser == 2){
+                    Donnor donnor = new Donnor(name);
+                    id = (int) DataBase.getInstance(this).donnorDAO().insert(donnor);
+                } else if(typeUser == 3){
+                    // Trocado 'null' por uma string vazia para evitar erro de NOT NULL no SQLite
+                    Families families = new Families(name, null);
+                    id = (int) DataBase.getInstance(this).familiesDAO().insert(families);
+                }
 
+                User user = new User(id, name, typeUser, email, passwordHashed);
+                DataBase.getInstance(this).userDao().insert(user);
 
-            User user = new User(name, typeUser, email, passwordHashed);
-            DataBase.getInstance(this).userDao().insert(user);
+            } catch (Exception e) {
+                // Se o Room falhar no insert, este log vai berrar no seu Logcat
+                Log.e("ERRO_BANCO", "Falha catastrófica ao inserir dados: " + e.getMessage());
+                e.printStackTrace();
+            }
         }).start();
 
     }

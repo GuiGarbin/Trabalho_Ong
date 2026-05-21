@@ -26,6 +26,9 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:hint="email"
+        android:inputType="text"
+        android:maxLines="1"
+        android:imeOptions="actionDone"
         android:textColorHint="@color/gray"
         />
 
@@ -49,6 +52,9 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:hint="senha"
+        android:inputType="text"
+        android:maxLines="1"
+        android:imeOptions="actionNext"
         android:textColorHint="@color/gray"
         />
 

@@ -1,6 +1,7 @@
 package com.example.trabalho_dois.necessityList;
 
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
 import java.io.Serializable;
@@ -21,7 +22,16 @@ public class Necessity implements Serializable {
         this.name = name;
         this.date = date;
         this.urgencyLevel = urgencyLevel;
-        this.status = 0;
+        this.status = 1;
+    }
+
+    @Ignore
+    public Necessity(String name, Date date, int urgencyLevel, int status, int idFamily) {
+        this.name = name;
+        this.date = date;
+        this.urgencyLevel = urgencyLevel;
+        this.status = status;
+        this.idFamily = idFamily;
     }
 
     public int getId() {
