@@ -3,6 +3,7 @@ package com.example.trabalho_dois.necessityList;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -15,6 +16,8 @@ public class AddNecessity extends AppCompatActivity {
     private Button buttonSave;
     private EditText necessityName;
     private EditText urgencyLevel;
+    private String userType;
+    private int quantity;
     @Override
     protected void onCreate(Bundle savedIntence){
         super.onCreate(savedIntence);
@@ -23,12 +26,17 @@ public class AddNecessity extends AppCompatActivity {
     }
 
     private void configs(){
-        confiButton();
+        configButton();
         necessityName = findViewById(R.id.edit_text_add_necessity);
         urgencyLevel = findViewById(R.id.edit_text_add_urgency_level);
+        userType = getIntent().getStringExtra("USER");
+        if(userType.equals("family")){
+            buttonSave.setText("Realizar Solicitacao");
+            urgencyLevel.setHint("Quantidade Necessaria");
+        }
     }
 
-    private void confiButton(){
+    private void configButton(){
         buttonSave = findViewById(R.id.button_save_necessity);
         buttonSave.setOnClickListener(v-> {
             if(checkInfo()){
@@ -40,11 +48,28 @@ public class AddNecessity extends AppCompatActivity {
     }
 
     private void saveNecessity(){
-        String name = necessityName.getText().toString();
-        String urgencyS = urgencyLevel.getText().toString();
-        int urgency = Integer.parseInt(urgencyS);
-        Date data = new Date();
-        DataBase.getInstance(this).necessityDAO().insert(new Necessity(name, data, urgency));
+        new Thread(()-> {
+            String name = necessityName.getText().toString();
+            String urgencyS = urgencyLevel.getText().toString();
+            int urgency = Integer.parseInt(urgencyS);
+            if(userType.equals("family")){
+                quantity = urgency;
+                int id = getIntent().getIntExtra("ID", -1);
+                if(id!=-1){
+                    DataBase.getInstance(this).necessityDAO().insert(
+                            new Necessity(name, quantity, id)
+                    );
+                } else {
+                    Toast.makeText(this, "Erro ao cadastrar a solicitacao", Toast.LENGTH_SHORT).show();
+                    finish();
+                }
+            } else {
+                Date data = new Date();
+                DataBase.getInstance(this).necessityDAO().insert(
+                        new Necessity(name, data, urgency)
+                );
+            }
+        }).start();
     }
 
     private boolean checkInfo(){

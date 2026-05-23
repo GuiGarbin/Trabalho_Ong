@@ -9,17 +9,17 @@ import androidx.room.TypeConverters;
 
 import com.example.trabalho_dois.donnor.Donnor;
 import com.example.trabalho_dois.donnor.DonnorDAO;
-import com.example.trabalho_dois.donnor.donation.Donation;
-import com.example.trabalho_dois.donnor.donation.DonationDAO;
-import com.example.trabalho_dois.familiesList.Families;
-import com.example.trabalho_dois.familiesList.FamiliesDAO;
+import com.example.trabalho_dois.donation.Donation;
+import com.example.trabalho_dois.donation.DonationDAO;
+import com.example.trabalho_dois.families.Families;
+import com.example.trabalho_dois.families.FamiliesDAO;
 import com.example.trabalho_dois.necessityList.Necessity;
 import com.example.trabalho_dois.necessityList.NecessityDAO;
 import com.example.trabalho_dois.user.User;
 import com.example.trabalho_dois.user.UserDAO;
 
 @Database(entities = {Necessity.class, Families.class, Donation.class, User.class, Donnor.class},
-        version = 10, exportSchema=false)
+        version = 11, exportSchema=false)
 @TypeConverters({Converter.class})
 public abstract class DataBase extends RoomDatabase{
 
@@ -31,7 +31,7 @@ public abstract class DataBase extends RoomDatabase{
 
     private static DataBase INSTANCE;
 
-    public static DataBase getInstance(Context context) {
+    public static synchronized DataBase getInstance(Context context) {
         if (INSTANCE == null) {
             // Se não existe, cria o banco
             synchronized (DataBase.class) {

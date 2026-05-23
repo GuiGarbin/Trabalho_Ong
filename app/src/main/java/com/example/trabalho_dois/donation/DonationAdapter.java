@@ -1,4 +1,4 @@
-package com.example.trabalho_dois.donnor.donation;
+package com.example.trabalho_dois.donation;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -10,7 +10,6 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.trabalho_dois.R;
-import com.example.trabalho_dois.necessityList.ClickListenerNecessity;
 
 import java.util.List;
 

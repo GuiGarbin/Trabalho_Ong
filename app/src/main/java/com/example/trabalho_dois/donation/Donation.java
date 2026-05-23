@@ -1,4 +1,4 @@
-package com.example.trabalho_dois.donnor.donation;
+package com.example.trabalho_dois.donation;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;

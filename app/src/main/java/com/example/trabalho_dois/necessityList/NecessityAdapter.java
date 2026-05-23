@@ -43,6 +43,10 @@ public class NecessityAdapter extends RecyclerView.Adapter<NecessityAdapter.Nece
         holder.date.setText(dateTextString);
         holder.urgencyLevel.setText(String.valueOf(necessity.getUrgencyLevel()));
 
+        if(necessity.getIdFamily()!=-1){
+            holder.urgencyLevel.setText(String.valueOf(necessity.getQuantity()));
+        }
+
         holder.itemView.setOnClickListener(v -> {
             if (listenerNecessity != null) {
                 listenerNecessity.onClickListenerNecessity(necessity);

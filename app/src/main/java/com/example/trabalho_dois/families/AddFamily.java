@@ -1,4 +1,4 @@
-package com.example.trabalho_dois.familiesList;
+package com.example.trabalho_dois.families;
 
 import android.os.Bundle;
 import android.widget.Button;
@@ -7,12 +7,10 @@ import android.widget.EditText;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.trabalho_dois.R;
-import com.example.trabalho_dois.necessityList.Necessity;
 import com.example.trabalho_dois.repository.DataBase;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Date;
 import java.util.List;
 
 public class AddFamily extends AppCompatActivity {
@@ -27,37 +25,43 @@ public class AddFamily extends AppCompatActivity {
     }
 
     private void configs(){
-        confiButton();
+        configButton();
         familyName = findViewById(R.id.edit_text_add_family);
         membersFamily = findViewById(R.id.edit_text_add_members);
     }
 
-    private void confiButton(){
+    private void configButton(){
         buttonSave = findViewById(R.id.button_save_family);
         buttonSave.setOnClickListener(v-> {
-            saveFamily();
+            if(checkInfo()){
+                saveFamily();
+            }
             finish();
         });
     }
 
     private void saveFamily(){
-        String name = familyName.getText().toString();
-        String input = membersFamily.getText().toString();
-        List<String> list = new ArrayList<>(Arrays.asList(input.split("\\s*,\\s*")));
-        checkInfo();
-        DataBase.getInstance(this).familiesDAO().insert(new Families(name, list));
+        new Thread(()-> {
+            String name = familyName.getText().toString();
+            String input = membersFamily.getText().toString();
+            List<String> list = new ArrayList<>(Arrays.asList(input.split("\\s*,\\s*")));
+            DataBase.getInstance(this).familiesDAO().insert(new Families(name, list));
+        }).start();
     }
 
-    private void checkInfo(){
+    private boolean checkInfo(){
         String name = familyName.getText().toString();
         String input = membersFamily.getText().toString();
 
         if(name.isBlank()){
             familyName.setError("Campo obrigatorio");
             familyName.requestFocus();
+            return false;
         } else if(input.isBlank()) {
             membersFamily.setError("Campo obrigatorio");
             membersFamily.requestFocus();
+            return false;
         }
+        return true;
     }
 }

@@ -1,19 +1,19 @@
-package com.example.trabalho_dois.donnor.donation;
+package com.example.trabalho_dois.donation;
 
+import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
-
-import com.example.trabalho_dois.necessityList.Necessity;
 
 import java.util.List;
 
 @Dao
 public interface DonationDAO {
-    @Insert
-    void insert(Donation donation);
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    long insert(Donation donation);
 
     @Update
     void update(Donation donation);
@@ -22,5 +22,5 @@ public interface DonationDAO {
     void delete(Donation donation);
 
     @Query("SELECT * FROM donation_table")
-    List<Donation> getAll();
+    LiveData<List<Donation>> getAll();
 }

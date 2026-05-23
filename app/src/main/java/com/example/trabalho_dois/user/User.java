@@ -4,8 +4,10 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
+import java.io.Serializable;
+
 @Entity(tableName = "user_table")
-public class User {
+public class User implements Serializable {
     @PrimaryKey(autoGenerate = true)
     private int id;
     private String name;
@@ -28,6 +30,11 @@ public class User {
         this.role = role;
         this.email = email;
         this.password = password;
+    }
+
+    @Ignore
+    public User() {
+
     }
 
 

@@ -14,24 +14,39 @@ public class Necessity implements Serializable {
     private String name;
     private Date date;
     private int urgencyLevel;
-    //0=requerido, 1=aceito, 2=enviado, 3=finalizado
+    private int quantity;
+    public static final int STATUS_ASKED = 0;
+    public static final int STATUS_NEEDED = 1;
+    public static final int STATUS_SENT = 2;
+    public static final int STATUS_DONE = 3;
     private int status;
     private int idFamily;
 
+    //Metodo usado pelo admin, status sempre comeca como needed
     public Necessity(String name, Date date, int urgencyLevel){
         this.name = name;
         this.date = date;
         this.urgencyLevel = urgencyLevel;
-        this.status = 1;
+        this.status = STATUS_NEEDED;
+        this.idFamily = -1;
     }
 
+    //metodo usado pela familie, precisa passar pelo admin para mudar status
     @Ignore
-    public Necessity(String name, Date date, int urgencyLevel, int status, int idFamily) {
+    public Necessity(String name, int quantity, int idFamily) {
         this.name = name;
-        this.date = date;
-        this.urgencyLevel = urgencyLevel;
-        this.status = status;
+        this.quantity = quantity;
+        this.status = STATUS_ASKED;
         this.idFamily = idFamily;
+        this.date = new Date();
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
     }
 
     public int getId() {

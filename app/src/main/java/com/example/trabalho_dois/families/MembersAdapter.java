@@ -1,4 +1,4 @@
-package com.example.trabalho_dois.familiesList;
+package com.example.trabalho_dois.families;
 
 import android.view.LayoutInflater;
 import android.view.View;

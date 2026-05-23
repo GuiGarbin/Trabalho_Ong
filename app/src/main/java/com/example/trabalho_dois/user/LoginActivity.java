@@ -4,14 +4,13 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.trabalho_dois.R;
 import com.example.trabalho_dois.admin.AdminActivity;
-import com.example.trabalho_dois.beneficiary.BeneficiaryActivity;
+import com.example.trabalho_dois.families.FamiliesActivity;
 import com.example.trabalho_dois.donnor.DonnorActive;
 import com.example.trabalho_dois.repository.DataBase;
 
@@ -82,8 +81,8 @@ public class LoginActivity extends AppCompatActivity {
                     intent = new Intent(this, DonnorActive.class);
                     break;
                 case 3:
-                    intent = new Intent(this, BeneficiaryActivity.class);
-                    intent.putExtra("id", user.getId());
+                    intent = new Intent(this, FamiliesActivity.class);
+                    intent.putExtra("TYPEUSER", user);
                     break;
                 default:
                     Toast.makeText(this, "Perfil de acesso inválido", Toast.LENGTH_SHORT).show();

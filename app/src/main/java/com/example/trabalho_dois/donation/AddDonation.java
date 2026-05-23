@@ -1,4 +1,4 @@
-package com.example.trabalho_dois.donnor.donation;
+package com.example.trabalho_dois.donation;
 
 import android.os.Bundle;
 import android.widget.Button;
@@ -30,16 +30,32 @@ public class AddDonation extends AppCompatActivity {
     private void configButton(){
         buttonSave = findViewById(R.id.button_save_donation);
         buttonSave.setOnClickListener(v->{
-            saveDonation();
+            if(checkInfo()){
+                saveDonation();
+            }
             setResult(RESULT_OK);
             finish();
         });
     }
 
     private void saveDonation(){
+        new Thread(()-> {
+            String nameS = name.getText().toString().trim();
+            String quantityS = quantity.getText().toString().trim();
+            int quan = Integer.parseInt(quantityS);
+            DataBase.getInstance(this).donationDAO().insert(new Donation(nameS, quan));
+        }).start();
+    }
+
+    private boolean checkInfo(){
         String nameS = name.getText().toString().trim();
         String quantityS = quantity.getText().toString().trim();
-        int quan = Integer.parseInt(quantityS);
-        DataBase.getInstance(this).donationDAO().insert(new Donation(nameS, quan));
+        if(nameS.isEmpty()){
+            return false;
+        } else if(quantityS.isEmpty()){
+            return false;
+        }
+
+        return true;
     }
 }

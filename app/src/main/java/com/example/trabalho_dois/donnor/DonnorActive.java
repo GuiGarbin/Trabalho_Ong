@@ -13,10 +13,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.trabalho_dois.MainActivity;
 import com.example.trabalho_dois.R;
-import com.example.trabalho_dois.donnor.donation.AddDonation;
-import com.example.trabalho_dois.donnor.donation.ClickListenerDonation;
-import com.example.trabalho_dois.donnor.donation.Donation;
-import com.example.trabalho_dois.donnor.donation.DonationAdapter;
+import com.example.trabalho_dois.donation.AddDonation;
+import com.example.trabalho_dois.donation.ClickListenerDonation;
+import com.example.trabalho_dois.donation.Donation;
+import com.example.trabalho_dois.donation.DonationAdapter;
 import com.example.trabalho_dois.necessityList.ClickListenerNecessity;
 import com.example.trabalho_dois.necessityList.Necessity;
 import com.example.trabalho_dois.necessityList.NecessityAdapter;
@@ -39,71 +39,82 @@ public class DonnorActive extends AppCompatActivity implements ClickListenerNece
     private DonationAdapter donationAdapter;
 
     @Override
-    protected void onCreate(Bundle savedInstance){
+    protected void onCreate(Bundle savedInstance) {
         super.onCreate(savedInstance);
         setContentView(R.layout.donnor_activity);
         initializeLauncher();
         config();
+        observeData();
     }
 
-    private void initializeLauncher(){
+    private void observeData() {
+        DataBase db = DataBase.getInstance(this);
+
+        // Observa as necessidades recentes (Top 5)
+        db.necessityDAO().getFiveNeeded().observe(this, list -> {
+            if (list != null) {
+                necessityList.clear();
+                necessityList.addAll(list);
+                necessityAdapter.notifyDataSetChanged();
+            }
+        });
+
+        // Observa o histórico de doações
+        db.donationDAO().getAll().observe(this, list -> {
+            if (list != null) {
+                donationList.clear();
+                donationList.addAll(list);
+                donationAdapter.notifyDataSetChanged();
+            }
+        });
+    }
+
+    private void initializeLauncher() {
         launcher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
-                result-> {
-                    if(result.getResultCode()== MainActivity.RESULT_OK){
-                        config();
-                    }
+                result -> {
+                    // O LiveData atualizará a UI automaticamente
                 }
         );
     }
 
-    private void config(){
+    private void config() {
         String name = getIntent().getStringExtra("name");
-        donnorName=findViewById(R.id.welcome_donnor_name);
+        donnorName = findViewById(R.id.welcome_donnor_name);
         donnorName.setText(name);
         configRecycler();
         configButton();
     }
 
-    private void configRecycler(){
-        //configuracao dos itens necessarios
-        necessityList = DataBase.getInstance(this).necessityDAO().getFiveNeeded();
-        necessityAdapter = new NecessityAdapter(this,necessityList, this);
+    private void configRecycler() {
+        // Setup inicial dos adapters com as listas vazias
+        necessityAdapter = new NecessityAdapter(this, necessityList, this);
         recyclerViewNeeds = findViewById(R.id.recycler_necessity_donation);
         recyclerViewNeeds.setAdapter(necessityAdapter);
         recyclerViewNeeds.setLayoutManager(new LinearLayoutManager(this));
 
-        //configuracao dos itens doados
-        donationList = DataBase.getInstance(this).donationDAO().getAll();
         donationAdapter = new DonationAdapter(this, donationList, this);
         recyclerHistory = findViewById(R.id.recycler_history_donation);
         recyclerHistory.setAdapter(donationAdapter);
         recyclerHistory.setLayoutManager(new LinearLayoutManager(this));
-
     }
 
-    private void configButton(){
+    private void configButton() {
         buttonAddDonation = findViewById(R.id.button_add_donation);
-        buttonAddDonation.setOnClickListener(v-> {
+        buttonAddDonation.setOnClickListener(v -> {
             Intent intent = new Intent(this, AddDonation.class);
             launcher.launch(intent);
         });
 
         buttonBack = findViewById(R.id.button_back_donnor);
-        buttonBack.setOnClickListener(v-> {
+        buttonBack.setOnClickListener(v -> {
             finish();
         });
-
-
     }
 
     @Override
-    public void onClickListenerNecessity(Necessity necessity) {
-
-    }
+    public void onClickListenerNecessity(Necessity necessity) {}
 
     @Override
-    public void onClickListenerDonation(Donation donation){
-
-    }
+    public void onClickListenerDonation(Donation donation) {}
 }

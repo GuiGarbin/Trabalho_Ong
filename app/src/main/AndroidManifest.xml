@@ -23,13 +23,13 @@
         <activity android:name=".admin.AdminActivity" />
         <activity android:name=".necessityList.ActivityNecessity" />
         <activity android:name=".necessityList.AddNecessity" />
-        <activity android:name=".familiesList.ActivityFamiliesAdmin" />
-        <activity android:name=".familiesList.AddFamily" />
+        <activity android:name=".families.ActivityFamiliesAdmin" />
+        <activity android:name=".families.AddFamily" />
         <activity android:name=".donnor.DonnorActive" />
-        <activity android:name=".donnor.donation.AddDonation" />
+        <activity android:name=".donation.AddDonation" />
         <activity android:name=".user.LoginActivity"/>
         <activity android:name=".user.CreateProfileActivity"/>
-        <activity android:name=".beneficiary.BeneficiaryActivity"/>
+        <activity android:name=".families.FamiliesActivity"/>
     </application>
 
 </manifest>

@@ -13,8 +13,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.trabalho_dois.MainActivity;
 import com.example.trabalho_dois.R;
-import com.example.trabalho_dois.familiesList.ActivityFamiliesAdmin;
-import com.example.trabalho_dois.familiesList.Families;
+import com.example.trabalho_dois.families.ActivityFamiliesAdmin;
+import com.example.trabalho_dois.families.Families;
 import com.example.trabalho_dois.necessityList.ActivityNecessity;
 import com.example.trabalho_dois.necessityList.AddNecessity;
 import com.example.trabalho_dois.necessityList.ClickListenerNecessity;
@@ -27,9 +27,8 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
-public class AdminActivity extends AppCompatActivity implements ClickListenerNecessity{
+public class AdminActivity extends AppCompatActivity implements ClickListenerNecessity {
     private ActivityResultLauncher<Intent> launcher;
-    private ClickListenerNecessity listenerNecessity;
     private Button openNecessityList;
     private Button openDoneList;
     private Button historyNecessity;
@@ -46,71 +45,81 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
     protected void onCreate(Bundle savedInstance) {
         super.onCreate(savedInstance);
         setContentView(R.layout.admin_activity);
-        addFalseData();
+        // addFalseData();
         initializeLauncher();
         config();
+        observeData();
     }
 
-    @Override
-    protected void onResume(){
-        super.onResume();
-        config();
+    private void observeData() {
+        // Observa itens necessários (Top 5)
+        DataBase.getInstance(this).necessityDAO().getFiveNeeded().observe(this, list -> {
+            if (list != null) {
+                necessityList.clear();
+                necessityList.addAll(list);
+                necessityAdapter.notifyDataSetChanged();
+            }
+        });
+
+        // Observa itens concluídos (Top 5)
+        DataBase.getInstance(this).necessityDAO().getFiveDone().observe(this, list -> {
+            if (list != null) {
+                necessityDoneList.clear();
+                necessityDoneList.addAll(list);
+                necessityDoneAdapter.notifyDataSetChanged();
+            }
+        });
     }
 
-    private void initializeLauncher(){
+    private void initializeLauncher() {
         launcher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
-                result-> {
-                    if(result.getResultCode()== MainActivity.RESULT_OK){
-
+                result -> {
+                    if (result.getResultCode() == MainActivity.RESULT_OK) {
+                        // LiveData atualizará a UI automaticamente
                     }
                 }
         );
     }
 
-    private void config(){
+    private void config() {
         configRecycler();
         configButton();
     }
 
-    private void configRecycler(){
-        //configuracao dos itens necessarios
-        necessityList = DataBase.getInstance(this).necessityDAO().getFiveNeeded();
-        necessityAdapter = new NecessityAdapter(this,necessityList, this);
+    private void configRecycler() {
+        // Setup inicial dos adapters (listas vazias no início)
+        necessityAdapter = new NecessityAdapter(this, necessityList, this);
         recyclerViewNeeded = findViewById(R.id.recycler_donation_needed);
         recyclerViewNeeded.setAdapter(necessityAdapter);
         recyclerViewNeeded.setLayoutManager(new LinearLayoutManager(this));
 
-        //configuracao dos itens ja feitos
-        necessityDoneList = DataBase.getInstance(this).necessityDAO().getFiveDone();
         necessityDoneAdapter = new NecessityAdapter(this, necessityDoneList, this);
         recyclerViewDone = findViewById(R.id.recycler_donation_done);
         recyclerViewDone.setAdapter(necessityDoneAdapter);
         recyclerViewDone.setLayoutManager(new LinearLayoutManager(this));
     }
 
-    private void configButton(){
+    private void configButton() {
         openNecessityList = findViewById(R.id.button_open_necessity);
-        openNecessityList.setOnClickListener(v-> {
+        openNecessityList.setOnClickListener(v -> {
             Intent intent = new Intent(this, AddNecessity.class);
+            intent.putExtra("USER", "admin");
             launcher.launch(intent);
         });
-        openDoneList = findViewById(R.id.button_show_all_done);
-
+        
         historyNecessity = findViewById(R.id.button_show_history);
-        historyNecessity.setOnClickListener(v-> {
+        historyNecessity.setOnClickListener(v -> {
             Intent intent = new Intent(this, ActivityNecessity.class);
             intent.putExtra("type", "HISTORY");
             launcher.launch(intent);
         });
 
         buttonBack = findViewById(R.id.button_back_admin_activity);
-        buttonBack.setOnClickListener(v-> {
-            finish();
-        });
+        buttonBack.setOnClickListener(v -> finish());
 
         buttonFamilies = findViewById(R.id.button_families_accounts);
-        buttonFamilies.setOnClickListener(v-> {
+        buttonFamilies.setOnClickListener(v -> {
             Intent intent = new Intent(this, ActivityFamiliesAdmin.class);
             launcher.launch(intent);
         });
@@ -119,26 +128,23 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
     @Override
     public void onClickListenerNecessity(Necessity necessity) {
         Intent intent = new Intent(this, ActivityNecessity.class);
-        intent.putExtra("selected_item", necessity);
-
         launcher.launch(intent);
     }
 
-    private void addFalseData(){
-        DataBase.getInstance(this).necessityDAO().deleteAll();
-        DataBase.getInstance(this).familiesDAO().deleteAll();
-        DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 1", new Date(), 3));
-        DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 2", new Date(), 4));
-        DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 3", new Date(), 1));
-        DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 4", new Date(), 5));
-        Necessity obj5 = new Necessity("obj 5", new Date(), 5);
-        obj5.setStatus(3);
-        DataBase.getInstance(this).necessityDAO().insert(obj5);
-        DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 6", new Date(), 5));
-        DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 7", new Date(), 5));
-
-
-        List<String> nomes = new ArrayList<>(Arrays.asList("João Souza", "Maria Oliveira Souza", "Pedro Santos Souza"));
-        DataBase.getInstance(this).familiesDAO().insert(new Families("Souza", nomes));
+    private void addFalseData() {
+        new Thread(() -> {
+            DataBase.getInstance(this).necessityDAO().deleteAll();
+            DataBase.getInstance(this).familiesDAO().deleteAll();
+            DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 1", new Date(), 3));
+            DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 2", new Date(), 4));
+            DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 3", new Date(), 1));
+            DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 4", new Date(), 5));
+            Necessity obj5 = new Necessity("obj 5", new Date(), 5);
+            obj5.setStatus(3);
+            DataBase.getInstance(this).necessityDAO().insert(obj5);
+            
+            List<String> nomes = new ArrayList<>(Arrays.asList("João Souza", "Maria Oliveira Souza", "Pedro Santos Souza"));
+            DataBase.getInstance(this).familiesDAO().insert(new Families("Souza", nomes));
+        }).start();
     }
 }

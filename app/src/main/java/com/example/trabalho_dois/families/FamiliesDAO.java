@@ -1,5 +1,6 @@
-package com.example.trabalho_dois.familiesList;
+package com.example.trabalho_dois.families;
 
+import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
@@ -22,11 +23,14 @@ public interface FamiliesDAO {
     void delete(Families families);
 
     @Query("SELECT * FROM families_table")
-    public List<Families> getFamilies();
+    LiveData<List<Families>> getFamilies();
 
     @Transaction
     @Query("SELECT * FROM families_table")
-    public List<FamilyWithNecessities> getFamiliesWithNecessities();
+    LiveData<List<FamilyWithNecessities>> getFamiliesWithNecessities();
+
+    @Query("SELECT * FROM families_table WHERE id = :id")
+    LiveData<Families> getFamilyById(int id);
 
     @Query("DELETE FROM families_table")
     void deleteAll();

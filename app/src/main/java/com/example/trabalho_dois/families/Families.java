@@ -1,9 +1,8 @@
-package com.example.trabalho_dois.familiesList;
+package com.example.trabalho_dois.families;
 
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
-
-import com.example.trabalho_dois.necessityList.Necessity;
 
 import java.io.Serializable;
 import java.util.List;
@@ -14,6 +13,11 @@ public class Families implements Serializable {
     private int id;
     private String familyName;
     private List<String> membersNames;
+
+    @Ignore
+    public Families(String familyName) {
+        this.familyName = familyName;
+    }
 
     public Families(String familyName, List<String> membersNames) {
         this.familyName = familyName;

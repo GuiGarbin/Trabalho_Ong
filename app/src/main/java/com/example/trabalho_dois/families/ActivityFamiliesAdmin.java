@@ -1,4 +1,4 @@
-package com.example.trabalho_dois.familiesList;
+package com.example.trabalho_dois.families;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -23,42 +23,39 @@ public class ActivityFamiliesAdmin extends AppCompatActivity {
     private RecyclerView recyclerView;
     private FamiliesAdapter familiesAdapter;
     private FloatingActionButton buttonAddFamily;
+
     @Override
-    protected void onCreate(Bundle instancedSaved){
+    protected void onCreate(Bundle instancedSaved) {
         super.onCreate(instancedSaved);
         setContentView(R.layout.activity_families);
         initializeLauncher();
         configs();
+        observeData();
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        new Thread(() -> {
-            List<Families> updatedList = DataBase.getInstance(this).familiesDAO().getFamilies();
-            runOnUiThread(() -> {
+    private void observeData() {
+        DataBase.getInstance(this).familiesDAO().getFamilies().observe(this, updatedList -> {
+            if (updatedList != null) {
                 familiesList.clear();
-                if (updatedList != null) {
-                    familiesList.addAll(updatedList);
-                }
+                familiesList.addAll(updatedList);
                 familiesAdapter.notifyDataSetChanged();
-            });
-        }).start();
+            }
+        });
     }
 
-    private void initializeLauncher(){
+    private void initializeLauncher() {
         launcher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
-                result-> {
-                    if(result.getResultCode()== MainActivity.RESULT_OK){
-
+                result -> {
+                    if (result.getResultCode() == MainActivity.RESULT_OK) {
+                        // LiveData atualizará a lista automaticamente
                     }
                 }
         );
     }
 
-    private void configs(){
-        familiesList  = new ArrayList<>();
+    private void configs() {
+        familiesList = new ArrayList<>();
         familiesAdapter = new FamiliesAdapter(this, familiesList);
         recyclerView = findViewById(R.id.families_recycler);
         recyclerView.setAdapter(familiesAdapter);
@@ -66,9 +63,9 @@ public class ActivityFamiliesAdmin extends AppCompatActivity {
         configButton();
     }
 
-    private void configButton(){
+    private void configButton() {
         buttonAddFamily = findViewById(R.id.button_add_family);
-        buttonAddFamily.setOnClickListener(v-> {
+        buttonAddFamily.setOnClickListener(v -> {
             Intent intent = new Intent(this, AddFamily.class);
             launcher.launch(intent);
         });

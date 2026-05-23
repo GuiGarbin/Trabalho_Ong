@@ -28,7 +28,7 @@
         android:hint="email"
         android:inputType="text"
         android:maxLines="1"
-        android:imeOptions="actionDone"
+        android:imeOptions="actionNext"
         android:textColorHint="@color/gray"
         />
 
@@ -54,7 +54,7 @@
         android:hint="senha"
         android:inputType="text"
         android:maxLines="1"
-        android:imeOptions="actionNext"
+        android:imeOptions="actionDone"
         android:textColorHint="@color/gray"
         />
 
