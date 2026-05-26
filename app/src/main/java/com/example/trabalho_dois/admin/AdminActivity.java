@@ -13,6 +13,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.trabalho_dois.MainActivity;
 import com.example.trabalho_dois.R;
+import com.example.trabalho_dois.donation.ClickListenerDonation;
+import com.example.trabalho_dois.donation.Donation;
+import com.example.trabalho_dois.donation.DonationAdapter;
 import com.example.trabalho_dois.families.ActivityFamiliesAdmin;
 import com.example.trabalho_dois.families.Families;
 import com.example.trabalho_dois.necessityList.ActivityNecessity;
@@ -27,19 +30,26 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
-public class AdminActivity extends AppCompatActivity implements ClickListenerNecessity {
+public class AdminActivity extends AppCompatActivity implements ClickListenerNecessity, ClickListenerDonation {
     private ActivityResultLauncher<Intent> launcher;
     private Button openNecessityList;
     private Button openDoneList;
     private Button historyNecessity;
     private Button buttonFamilies;
+    private Button openRequiredNecessity;
     private ImageButton buttonBack;
     private List<Necessity> necessityList = new ArrayList<>();
     private List<Necessity> necessityDoneList = new ArrayList<>();
+    private List<Necessity> requeiredList = new ArrayList<>();
+    private List<Donation> donationList = new ArrayList<>();
+    private DonationAdapter donationAdapter;
+    private NecessityAdapter requiredAdapter;
     private NecessityAdapter necessityAdapter;
-    private RecyclerView recyclerViewNeeded;
     private NecessityAdapter necessityDoneAdapter;
     private RecyclerView recyclerViewDone;
+    private RecyclerView recyclerViewNeeded;
+    private RecyclerView recyclerViewRequired;
+    private RecyclerView recyclerViewDonation;
 
     @Override
     protected void onCreate(Bundle savedInstance) {
@@ -52,7 +62,6 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
     }
 
     private void observeData() {
-        // Observa itens necessários (Top 5)
         DataBase.getInstance(this).necessityDAO().getFiveNeeded().observe(this, list -> {
             if (list != null) {
                 necessityList.clear();
@@ -61,12 +70,27 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
             }
         });
 
-        // Observa itens concluídos (Top 5)
         DataBase.getInstance(this).necessityDAO().getFiveDone().observe(this, list -> {
             if (list != null) {
                 necessityDoneList.clear();
                 necessityDoneList.addAll(list);
                 necessityDoneAdapter.notifyDataSetChanged();
+            }
+        });
+
+        DataBase.getInstance(this).necessityDAO().getFiveAsked().observe(this, list -> {
+            if(list != null){
+                requeiredList.clear();
+                requeiredList.addAll(list);
+                requiredAdapter.notifyDataSetChanged();
+            }
+        });
+
+        DataBase.getInstance(this).donationDAO().getFive().observe(this, list-> {
+            if(list!=null){
+                donationList.clear();
+                donationList.addAll(list);
+                donationAdapter.notifyDataSetChanged();
             }
         });
     }
@@ -88,7 +112,6 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
     }
 
     private void configRecycler() {
-        // Setup inicial dos adapters (listas vazias no início)
         necessityAdapter = new NecessityAdapter(this, necessityList, this);
         recyclerViewNeeded = findViewById(R.id.recycler_donation_needed);
         recyclerViewNeeded.setAdapter(necessityAdapter);
@@ -98,6 +121,16 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
         recyclerViewDone = findViewById(R.id.recycler_donation_done);
         recyclerViewDone.setAdapter(necessityDoneAdapter);
         recyclerViewDone.setLayoutManager(new LinearLayoutManager(this));
+
+        requiredAdapter = new NecessityAdapter(this, requeiredList, this);
+        recyclerViewRequired = findViewById(R.id.required_recycler_admin);
+        recyclerViewRequired.setAdapter(requiredAdapter);
+        recyclerViewRequired.setLayoutManager(new LinearLayoutManager(this));
+
+        donationAdapter = new DonationAdapter(this, donationList, this);
+        recyclerViewDonation = findViewById(R.id.donation_recycler_admin);
+        recyclerViewDonation.setAdapter(donationAdapter);
+        recyclerViewDonation.setLayoutManager(new LinearLayoutManager(this));
     }
 
     private void configButton() {
@@ -123,11 +156,25 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
             Intent intent = new Intent(this, ActivityFamiliesAdmin.class);
             launcher.launch(intent);
         });
+
+        openRequiredNecessity = findViewById(R.id.button_all_required);
+        openRequiredNecessity.setOnClickListener(v-> {
+            Intent intent = new Intent(this, ActivityNecessity.class);
+            intent.putExtra("type", "REQUIRED");
+            launcher.launch(intent);
+        });
     }
 
     @Override
     public void onClickListenerNecessity(Necessity necessity) {
         Intent intent = new Intent(this, ActivityNecessity.class);
+        if(necessity.getStatus()==0){
+            intent.putExtra("type", "REQUIRED");
+        } else if(necessity.getStatus()==1) {
+            intent.putExtra("type", "NEEDED");
+        }else if(necessity.getStatus()==3){
+            intent.putExtra("type", "HISTORY");
+        }
         launcher.launch(intent);
     }
 
@@ -146,5 +193,15 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
             List<String> nomes = new ArrayList<>(Arrays.asList("João Souza", "Maria Oliveira Souza", "Pedro Santos Souza"));
             DataBase.getInstance(this).familiesDAO().insert(new Families("Souza", nomes));
         }).start();
+    }
+
+    @Override
+    public void onClickListenerDonation(Donation donation) {
+
+    }
+
+    @Override
+    public void onPointerCaptureChanged(boolean hasCapture) {
+        super.onPointerCaptureChanged(hasCapture);
     }
 }

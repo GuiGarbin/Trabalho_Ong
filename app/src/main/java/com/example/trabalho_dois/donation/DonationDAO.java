@@ -21,6 +21,9 @@ public interface DonationDAO {
     @Delete
     void delete(Donation donation);
 
+    @Query("SELECT * FROM donation_table LIMIT 5 ")
+    LiveData<List<Donation>> getFive();
+
     @Query("SELECT * FROM donation_table")
     LiveData<List<Donation>> getAll();
 }

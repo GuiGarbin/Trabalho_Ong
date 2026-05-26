@@ -7,6 +7,7 @@ import android.widget.ImageButton;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.LiveData;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -49,6 +50,8 @@ public class ActivityNecessity extends AppCompatActivity implements ClickListene
         } else if ("HISTORY".equals(type)) {
             liveData = db.necessityDAO().getAllDone();
             addNecessity.setVisibility(View.GONE);
+        } else if("REQUIRED".equals(type)) {
+            liveData = db.necessityDAO().getAllAsked();
         } else {
             liveData = db.necessityDAO().getAll();
         }
@@ -94,6 +97,20 @@ public class ActivityNecessity extends AppCompatActivity implements ClickListene
 
     @Override
     public void onClickListenerNecessity(Necessity necessity) {
-        // Implemente a lógica de clique se necessário
+
+        new AlertDialog.Builder(this)
+                .setTitle("Gerenciar Solicitação")
+                .setMessage("O que deseja fazer com: " + necessity.getName() + "?")
+                .setPositiveButton("Excluir", (dialog, which) -> {
+                    new Thread(() -> {
+                        DataBase.getInstance(this).necessityDAO().delete(necessity);
+                    }).start();
+                })
+                .setNegativeButton("Editar", (dialog, which) -> {
+                    Intent intent = new Intent(this, AddNecessity.class);
+                    intent.putExtra("OBJETO_PARA_EDITAR", necessity);
+                    startActivity(intent);
+                })
+                .show();
     }
 }
