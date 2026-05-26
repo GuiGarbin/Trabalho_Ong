@@ -168,11 +168,11 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
     @Override
     public void onClickListenerNecessity(Necessity necessity) {
         Intent intent = new Intent(this, ActivityNecessity.class);
-        if(necessity.getStatus()==0){
+        if(necessity.getStatus()==Necessity.STATUS_ASKED){
             intent.putExtra("type", "REQUIRED");
-        } else if(necessity.getStatus()==1) {
+        } else if(necessity.getStatus()==Necessity.STATUS_NEEDED) {
             intent.putExtra("type", "NEEDED");
-        }else if(necessity.getStatus()==3){
+        }else if(necessity.getStatus()==Necessity.STATUS_DONE){
             intent.putExtra("type", "HISTORY");
         }
         launcher.launch(intent);
