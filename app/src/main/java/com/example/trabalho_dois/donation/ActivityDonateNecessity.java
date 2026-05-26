@@ -44,7 +44,7 @@ public class ActivityDonateNecessity extends AppCompatActivity implements ClickL
 
     private void observeData() {
         DataBase db = DataBase.getInstance(this);
-        LiveData<List<Necessity>> liveData = db.necessityDAO().getAll();
+        LiveData<List<Necessity>> liveData = db.necessityDAO().getAllNeeded();
         liveData.observe(this, list -> {
             if (list != null) {
                 listNecessity.clear();
@@ -61,7 +61,7 @@ public class ActivityDonateNecessity extends AppCompatActivity implements ClickL
 
     @Override
     public void onClickListenerNecessity(Necessity necessity) {
-        donation.setId(Donation.STATUS_DONE);
+        donation.setStatus(Donation.STATUS_DONE);
         donation.setIdNecessity(necessity.getId());
         necessity.setStatus(Necessity.STATUS_SENT);
 
@@ -69,5 +69,6 @@ public class ActivityDonateNecessity extends AppCompatActivity implements ClickL
             DataBase.getInstance(this).donationDAO().update(donation);
             DataBase.getInstance(this).necessityDAO().update(necessity);
         }).start();
+        finish();
     }
 }

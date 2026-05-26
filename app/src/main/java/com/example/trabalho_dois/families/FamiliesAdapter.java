@@ -18,10 +18,12 @@ public class FamiliesAdapter extends RecyclerView.Adapter<FamiliesAdapter.Family
 
     private Context context;
     private List<Families> familyList;
+    private ClickListenerFamily clickListenerFamily;
 
-    public FamiliesAdapter(Context context, List<Families> list) {
+    public FamiliesAdapter(Context context, List<Families> list, ClickListenerFamily clickListenerFamily) {
         this.context = context;
         this.familyList = list;
+        this.clickListenerFamily = clickListenerFamily;
     }
 
     @NonNull
@@ -42,6 +44,12 @@ public class FamiliesAdapter extends RecyclerView.Adapter<FamiliesAdapter.Family
         holder.recyclerMembers.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false));
         holder.recyclerMembers.setHasFixedSize(true);
         holder.recyclerMembers.setAdapter(memberAdapter);
+
+        holder.itemView.setOnClickListener(v-> {
+            if(clickListenerFamily!=null) {
+                clickListenerFamily.onClickListenerFamily(family);
+            }
+        });
     }
 
     @Override

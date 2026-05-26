@@ -43,7 +43,12 @@ public class ActivityDonation extends AppCompatActivity implements ClickListener
 
     private void observerData(){
         DataBase db = DataBase.getInstance(this);
-        LiveData<List<Donation>> liveData = db.donationDAO().getAll();
+        LiveData<List<Donation>> liveData;
+        if(getIntent().hasExtra("type")){
+            liveData = db.donationDAO().getDonationDone();
+        } else {
+            liveData = db.donationDAO().getDonationAvailable();
+        }
         liveData.observe(this, list-> {
             donationList.clear();
             donationList.addAll(list);

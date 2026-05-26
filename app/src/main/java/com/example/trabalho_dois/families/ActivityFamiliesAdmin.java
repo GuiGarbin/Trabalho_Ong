@@ -5,19 +5,21 @@ import android.os.Bundle;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.trabalho_dois.MainActivity;
 import com.example.trabalho_dois.R;
+import com.example.trabalho_dois.necessityList.AddNecessity;
 import com.example.trabalho_dois.repository.DataBase;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ActivityFamiliesAdmin extends AppCompatActivity {
+public class ActivityFamiliesAdmin extends AppCompatActivity implements ClickListenerFamily{
     private ActivityResultLauncher<Intent> launcher;
     private List<Families> familiesList;
     private RecyclerView recyclerView;
@@ -56,7 +58,7 @@ public class ActivityFamiliesAdmin extends AppCompatActivity {
 
     private void configs() {
         familiesList = new ArrayList<>();
-        familiesAdapter = new FamiliesAdapter(this, familiesList);
+        familiesAdapter = new FamiliesAdapter(this, familiesList, this);
         recyclerView = findViewById(R.id.families_recycler);
         recyclerView.setAdapter(familiesAdapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
@@ -69,5 +71,28 @@ public class ActivityFamiliesAdmin extends AppCompatActivity {
             Intent intent = new Intent(this, AddFamily.class);
             launcher.launch(intent);
         });
+    }
+
+    @Override
+    public void onClickListenerFamily(Families family) {
+        new AlertDialog.Builder(this)
+                .setTitle("Gerenciar Familia")
+                .setMessage("O que deseja fazer com: " + family.getFamilyName() + "?")
+                .setPositiveButton("Excluir", (dialog, which) -> {
+                    new Thread(() -> {
+                        DataBase.getInstance(this).familiesDAO().delete(family);
+                    }).start();
+                })
+                .setNegativeButton("Editar", (dialog, which) -> {
+                    Intent intent = new Intent(this, AddFamily.class);
+                    intent.putExtra("OBJETO_PARA_EDITAR", family);
+                    startActivity(intent);
+                })
+                .show();
+    }
+
+    @Override
+    public void onPointerCaptureChanged(boolean hasCapture) {
+        super.onPointerCaptureChanged(hasCapture);
     }
 }

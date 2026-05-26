@@ -32,6 +32,7 @@
         <activity android:name=".families.FamiliesActivity"/>
         <activity android:name=".necessityList.ActivityRequired"/>
         <activity android:name=".donation.ActivityDonation"/>
+        <activity android:name=".donation.ActivityDonateNecessity"/>
     </application>
 
 </manifest>

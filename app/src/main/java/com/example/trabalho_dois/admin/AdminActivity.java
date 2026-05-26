@@ -36,6 +36,7 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
     private ActivityResultLauncher<Intent> launcher;
     private Button openNecessityList;
     private Button openDoneList;
+    private Button openDonationMade;
     private Button historyNecessity;
     private Button buttonFamilies;
     private Button openRequiredNecessity;
@@ -57,7 +58,7 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
     protected void onCreate(Bundle savedInstance) {
         super.onCreate(savedInstance);
         setContentView(R.layout.admin_activity);
-        // addFalseData();
+        //addFalseData();
         initializeLauncher();
         config();
         observeData();
@@ -77,6 +78,13 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
                 necessityDoneList.clear();
                 necessityDoneList.addAll(list);
                 necessityDoneAdapter.notifyDataSetChanged();
+            }
+        });
+
+        DataBase.getInstance(this).necessityDAO().getFiveSent().observe(this, list-> {
+            if(list!=null){
+                necessityDoneList.addAll(list);
+                necessityAdapter.notifyDataSetChanged();
             }
         });
 
@@ -165,6 +173,15 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
             intent.putExtra("type", "REQUIRED");
             launcher.launch(intent);
         });
+
+        openDonationMade = findViewById(R.id.button_all_donation);
+        openDonationMade.setOnClickListener(v-> {
+            Intent intent = new Intent(this, ActivityDonation.class);
+            intent.putExtra("type", "DONE");
+            launcher.launch(intent);
+        });
+
+
     }
 
     @Override
@@ -184,13 +201,16 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
         new Thread(() -> {
             DataBase.getInstance(this).necessityDAO().deleteAll();
             DataBase.getInstance(this).familiesDAO().deleteAll();
-            DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 1", new Date(), 3));
-            DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 2", new Date(), 4));
-            DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 3", new Date(), 1));
+            Necessity obj1 = new Necessity("obj 1", new Date(), 3);
+            obj1.setStatus(Necessity.STATUS_ASKED);
+            DataBase.getInstance(this).necessityDAO().insert(obj1);
+            DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 2", 2, 1));
+            DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 3", 4, 3, new Date()));
             DataBase.getInstance(this).necessityDAO().insert(new Necessity("obj 4", new Date(), 5));
             Necessity obj5 = new Necessity("obj 5", new Date(), 5);
-            obj5.setStatus(3);
+            obj5.setStatus(Necessity.STATUS_DONE);
             DataBase.getInstance(this).necessityDAO().insert(obj5);
+            DataBase.getInstance(this).donationDAO().insert(new Donation("fralda", 4));
             
             List<String> nomes = new ArrayList<>(Arrays.asList("João Souza", "Maria Oliveira Souza", "Pedro Santos Souza"));
             DataBase.getInstance(this).familiesDAO().insert(new Families("Souza", nomes));

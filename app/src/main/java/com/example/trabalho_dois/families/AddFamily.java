@@ -17,6 +17,7 @@ public class AddFamily extends AppCompatActivity {
     private Button buttonSave;
     private EditText familyName;
     private EditText membersFamily;
+    private Families isEdit;
     @Override
     protected void onCreate(Bundle savedIntence){
         super.onCreate(savedIntence);
@@ -28,6 +29,11 @@ public class AddFamily extends AppCompatActivity {
         configButton();
         familyName = findViewById(R.id.edit_text_add_family);
         membersFamily = findViewById(R.id.edit_text_add_members);
+        isEdit = (Families) getIntent().getSerializableExtra("OBJETO_PARA_EDITAR");
+        if(isEdit!=null){
+            familyName.setText(isEdit.getFamilyName());
+            membersFamily.setText(android.text.TextUtils.join(", ", isEdit.getMembersNames()));
+        }
     }
 
     private void configButton(){
@@ -36,7 +42,6 @@ public class AddFamily extends AppCompatActivity {
             if(checkInfo()){
                 saveFamily();
             }
-            finish();
         });
     }
 
@@ -45,8 +50,19 @@ public class AddFamily extends AppCompatActivity {
             String name = familyName.getText().toString();
             String input = membersFamily.getText().toString();
             List<String> list = new ArrayList<>(Arrays.asList(input.split("\\s*,\\s*")));
-            DataBase.getInstance(this).familiesDAO().insert(new Families(name, list));
+            if(isEdit!=null){
+                isEdit.setFamilyName(name);
+                isEdit.setMembersNames(list);
+                DataBase.getInstance(this).familiesDAO().update(isEdit);
+            } else {
+                DataBase.getInstance(this).familiesDAO().insert(new Families(name, list));
+            }
+            runOnUiThread(()-> {
+                setResult(RESULT_OK);
+                finish();
+            });
         }).start();
+
     }
 
     private boolean checkInfo(){

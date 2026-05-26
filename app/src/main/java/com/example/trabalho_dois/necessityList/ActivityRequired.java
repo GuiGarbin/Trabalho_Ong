@@ -62,6 +62,7 @@ public class ActivityRequired extends AppCompatActivity implements ClickListener
                 .setMessage("O que deseja fazer com: " + necessity.getName() + "?")
                 .setPositiveButton("Aprovar", (dialog, which) -> {
                     new Thread(() -> {
+                        necessity.setStatus(Necessity.STATUS_NEEDED);
                         DataBase.getInstance(this).necessityDAO().update(necessity);
                     }).start();
                 })

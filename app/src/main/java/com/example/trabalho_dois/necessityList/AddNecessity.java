@@ -45,6 +45,7 @@ public class AddNecessity extends AppCompatActivity {
         if(editNecessity!=null){
             necessityName.setText(editNecessity.getName());
             urgencyLevel.setText(String.valueOf(editNecessity.getUrgencyLevel()));
+            quantityEditText.setText(String.valueOf(editNecessity.getQuantity()));
             buttonSave.setText("Salvar edicao");
         }
     }
@@ -55,16 +56,17 @@ public class AddNecessity extends AppCompatActivity {
             if(checkInfo()){
                 saveNecessity();
             }
-            setResult(RESULT_OK);
-            finish();
         });
     }
 
     private void saveNecessity(){
         new Thread(()-> {
             String name = necessityName.getText().toString();
-            String urgencyS = urgencyLevel.getText().toString();
-            int urgency = Integer.parseInt(urgencyS);
+            int urgency = 0;
+            if (!userType.equals("family")) {
+                String urgencyS = urgencyLevel.getText().toString();
+                urgency = Integer.parseInt(urgencyS);
+            }
             String quantityS = quantityEditText.getText().toString();
             quantity = Integer.parseInt(quantityS);
             if(editNecessity!=null){
@@ -72,7 +74,7 @@ public class AddNecessity extends AppCompatActivity {
                 editNecessity.setUrgencyLevel(urgency);
                 editNecessity.setQuantity(quantity);
                 DataBase.getInstance(this).necessityDAO().update(editNecessity);
-                return;
+                finish();
             }
             if(userType.equals("family")){
 
@@ -93,6 +95,8 @@ public class AddNecessity extends AppCompatActivity {
                         new Necessity(name,quantity, urgency, data)
                 );
             }
+            setResult(RESULT_OK);
+            finish();
         }).start();
     }
 
@@ -104,7 +108,7 @@ public class AddNecessity extends AppCompatActivity {
             necessityName.setError("Campo obrigatorio");
             necessityName.requestFocus();
             return false;
-        } else if(urgencyS.isBlank()) {
+        } else if(urgencyS.isBlank() && !userType.equals("family")) {
             urgencyLevel.setError("Campo obrigatorio");
             urgencyLevel.requestFocus();
             return false;
