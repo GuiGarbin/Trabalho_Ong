@@ -1,6 +1,5 @@
 package com.example.trabalho_dois.necessityList;
 
-import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.appcompat.app.AlertDialog;
@@ -10,8 +9,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.trabalho_dois.R;
-import com.example.trabalho_dois.donation.Donation;
-import com.example.trabalho_dois.donation.DonationAdapter;
 import com.example.trabalho_dois.repository.DataBase;
 
 import java.util.ArrayList;
@@ -63,15 +60,15 @@ public class ActivityRequired extends AppCompatActivity implements ClickListener
         new AlertDialog.Builder(this)
                 .setTitle("Gerenciar Solicitação")
                 .setMessage("O que deseja fazer com: " + necessity.getName() + "?")
-                .setPositiveButton("Nao Aprovar", (dialog, which) -> {
+                .setPositiveButton("Aprovar", (dialog, which) -> {
                     new Thread(() -> {
-                        DataBase.getInstance(this).necessityDAO().delete(necessity);
+                        DataBase.getInstance(this).necessityDAO().update(necessity);
                     }).start();
                 })
-                .setNegativeButton("Aprovar", (dialog, which) -> {
+                .setNegativeButton("Nao Aprovar", (dialog, which) -> {
                     new Thread(()-> {
                         necessity.setStatus(Necessity.STATUS_NEEDED);
-                        DataBase.getInstance(this).necessityDAO().update(necessity);
+                        DataBase.getInstance(this).necessityDAO().delete(necessity);
                     }).start();
                 })
                 .show();

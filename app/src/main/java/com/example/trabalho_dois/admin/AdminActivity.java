@@ -13,12 +13,14 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.trabalho_dois.MainActivity;
 import com.example.trabalho_dois.R;
+import com.example.trabalho_dois.donation.ActivityDonation;
 import com.example.trabalho_dois.donation.ClickListenerDonation;
 import com.example.trabalho_dois.donation.Donation;
 import com.example.trabalho_dois.donation.DonationAdapter;
 import com.example.trabalho_dois.families.ActivityFamiliesAdmin;
 import com.example.trabalho_dois.families.Families;
 import com.example.trabalho_dois.necessityList.ActivityNecessity;
+import com.example.trabalho_dois.necessityList.ActivityRequired;
 import com.example.trabalho_dois.necessityList.AddNecessity;
 import com.example.trabalho_dois.necessityList.ClickListenerNecessity;
 import com.example.trabalho_dois.necessityList.Necessity;
@@ -40,7 +42,7 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
     private ImageButton buttonBack;
     private List<Necessity> necessityList = new ArrayList<>();
     private List<Necessity> necessityDoneList = new ArrayList<>();
-    private List<Necessity> requeiredList = new ArrayList<>();
+    private List<Necessity> requiredList = new ArrayList<>();
     private List<Donation> donationList = new ArrayList<>();
     private DonationAdapter donationAdapter;
     private NecessityAdapter requiredAdapter;
@@ -80,8 +82,8 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
 
         DataBase.getInstance(this).necessityDAO().getFiveAsked().observe(this, list -> {
             if(list != null){
-                requeiredList.clear();
-                requeiredList.addAll(list);
+                requiredList.clear();
+                requiredList.addAll(list);
                 requiredAdapter.notifyDataSetChanged();
             }
         });
@@ -122,7 +124,7 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
         recyclerViewDone.setAdapter(necessityDoneAdapter);
         recyclerViewDone.setLayoutManager(new LinearLayoutManager(this));
 
-        requiredAdapter = new NecessityAdapter(this, requeiredList, this);
+        requiredAdapter = new NecessityAdapter(this, requiredList, this);
         recyclerViewRequired = findViewById(R.id.required_recycler_admin);
         recyclerViewRequired.setAdapter(requiredAdapter);
         recyclerViewRequired.setLayoutManager(new LinearLayoutManager(this));
@@ -169,7 +171,7 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
     public void onClickListenerNecessity(Necessity necessity) {
         Intent intent = new Intent(this, ActivityNecessity.class);
         if(necessity.getStatus()==Necessity.STATUS_ASKED){
-            intent.putExtra("type", "REQUIRED");
+            intent = new Intent(this, ActivityRequired.class);
         } else if(necessity.getStatus()==Necessity.STATUS_NEEDED) {
             intent.putExtra("type", "NEEDED");
         }else if(necessity.getStatus()==Necessity.STATUS_DONE){
@@ -197,7 +199,8 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
 
     @Override
     public void onClickListenerDonation(Donation donation) {
-
+        Intent intent = new Intent(this, ActivityDonation.class);
+        launcher.launch(intent);
     }
 
     @Override

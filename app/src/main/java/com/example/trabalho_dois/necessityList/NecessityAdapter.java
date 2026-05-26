@@ -42,10 +42,7 @@ public class NecessityAdapter extends RecyclerView.Adapter<NecessityAdapter.Nece
         String dateTextString = dateFormat.format(necessity.getDate());
         holder.date.setText(dateTextString);
         holder.urgencyLevel.setText(String.valueOf(necessity.getUrgencyLevel()));
-
-        if(necessity.getIdFamily()!=-1){
-            holder.urgencyLevel.setText(String.valueOf(necessity.getQuantity()));
-        }
+        holder.quantity.setText(String.valueOf(necessity.getQuantity()));
 
         holder.itemView.setOnClickListener(v -> {
             if (listenerNecessity != null) {
@@ -62,6 +59,7 @@ public class NecessityAdapter extends RecyclerView.Adapter<NecessityAdapter.Nece
     public static class NecessityViewHolder extends RecyclerView.ViewHolder {
         private TextView name;
         private TextView urgencyLevel;
+        private TextView quantity;
         private TextView date;
 
         public NecessityViewHolder(@NonNull View itemView) {
@@ -69,6 +67,7 @@ public class NecessityAdapter extends RecyclerView.Adapter<NecessityAdapter.Nece
             name = itemView.findViewById(R.id.name_item_necessity);
             urgencyLevel = itemView.findViewById(R.id.item_level_urgency);
             date = itemView.findViewById(R.id.date_item_necessity);
+            quantity = itemView.findViewById(R.id.item_quantity);
         }
     }
 }

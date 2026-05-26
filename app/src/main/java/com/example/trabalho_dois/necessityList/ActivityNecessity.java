@@ -52,6 +52,7 @@ public class ActivityNecessity extends AppCompatActivity implements ClickListene
             addNecessity.setVisibility(View.GONE);
         } else if("REQUIRED".equals(type)) {
             liveData = db.necessityDAO().getAllAsked();
+            addNecessity.setVisibility(View.GONE);
         } else {
             liveData = db.necessityDAO().getAll();
         }

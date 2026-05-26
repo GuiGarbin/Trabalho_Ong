@@ -1,6 +1,7 @@
 package com.example.trabalho_dois.necessityList;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -16,6 +17,7 @@ public class AddNecessity extends AppCompatActivity {
     private Button buttonSave;
     private EditText necessityName;
     private EditText urgencyLevel;
+    private EditText quantityEditText;
     private String userType;
     private int quantity;
     private Necessity editNecessity;
@@ -31,13 +33,14 @@ public class AddNecessity extends AppCompatActivity {
         editNecessity = (Necessity) getIntent().getSerializableExtra("OBJETO_PARA_EDITAR");
         necessityName = findViewById(R.id.edit_text_add_necessity);
         urgencyLevel = findViewById(R.id.edit_text_add_urgency_level);
+        quantityEditText = findViewById(R.id.edit_text_add_quantity);
         userType = getIntent().getStringExtra("USER");
         if(userType==null){
             userType = "admin";
         }
         if(userType.equals("family")){
             buttonSave.setText("Realizar Solicitacao");
-            urgencyLevel.setHint("Quantidade Necessaria");
+            urgencyLevel.setVisibility(View.GONE);
         }
         if(editNecessity!=null){
             necessityName.setText(editNecessity.getName());
@@ -62,14 +65,17 @@ public class AddNecessity extends AppCompatActivity {
             String name = necessityName.getText().toString();
             String urgencyS = urgencyLevel.getText().toString();
             int urgency = Integer.parseInt(urgencyS);
+            String quantityS = quantityEditText.getText().toString();
+            quantity = Integer.parseInt(quantityS);
             if(editNecessity!=null){
                 editNecessity.setName(name);
                 editNecessity.setUrgencyLevel(urgency);
+                editNecessity.setQuantity(quantity);
                 DataBase.getInstance(this).necessityDAO().update(editNecessity);
                 return;
             }
             if(userType.equals("family")){
-                quantity = urgency;
+
                 int id = getIntent().getIntExtra("ID", -1);
                 if(id!=-1){
                     DataBase.getInstance(this).necessityDAO().insert(
@@ -84,7 +90,7 @@ public class AddNecessity extends AppCompatActivity {
             } else {
                 Date data = new Date();
                 DataBase.getInstance(this).necessityDAO().insert(
-                        new Necessity(name, data, urgency)
+                        new Necessity(name,quantity, urgency, data)
                 );
             }
         }).start();
@@ -93,7 +99,7 @@ public class AddNecessity extends AppCompatActivity {
     private boolean checkInfo(){
         String name = necessityName.getText().toString();
         String urgencyS = urgencyLevel.getText().toString();
-
+        String quantityS = quantityEditText.getText().toString();
         if(name.isBlank()){
             necessityName.setError("Campo obrigatorio");
             necessityName.requestFocus();
@@ -101,6 +107,10 @@ public class AddNecessity extends AppCompatActivity {
         } else if(urgencyS.isBlank()) {
             urgencyLevel.setError("Campo obrigatorio");
             urgencyLevel.requestFocus();
+            return false;
+        } else if(quantityS.isBlank()){
+            quantityEditText.setError("Campo obrigatorio");
+            quantityEditText.requestFocus();
             return false;
         }
 

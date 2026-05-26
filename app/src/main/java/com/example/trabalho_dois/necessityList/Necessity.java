@@ -41,6 +41,15 @@ public class Necessity implements Serializable {
         this.date = new Date();
     }
 
+    @Ignore
+    public Necessity(String name, int quantity, int urgency, Date date){
+        this.name = name;
+        this.quantity = quantity;
+        this.urgencyLevel = urgency;
+        this.date = date;
+        this.status = STATUS_NEEDED;
+        this.idFamily = -1;
+    }
     public int getQuantity() {
         return quantity;
     }

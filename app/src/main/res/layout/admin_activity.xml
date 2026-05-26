@@ -189,6 +189,15 @@
                 android:orientation="vertical"
                 android:gravity="center">
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Requerimentos realizados"
+                    android:textStyle="bold"
+                    android:textColor="@color/white"
+                    android:gravity="center"
+                    android:textSize="24dp"/>
+
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/required_recycler_admin"
                     android:layout_width="match_parent"

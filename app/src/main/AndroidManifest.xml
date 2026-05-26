@@ -30,6 +30,8 @@
         <activity android:name=".user.LoginActivity"/>
         <activity android:name=".user.CreateProfileActivity"/>
         <activity android:name=".families.FamiliesActivity"/>
+        <activity android:name=".necessityList.ActivityRequired"/>
+        <activity android:name=".donation.ActivityDonation"/>
     </application>
 
 </manifest>

@@ -24,6 +24,12 @@ public interface DonationDAO {
     @Query("SELECT * FROM donation_table LIMIT 5 ")
     LiveData<List<Donation>> getFive();
 
+    @Query("SELECT * FROM donation_table WHERE status = 0")
+    LiveData<List<Donation>> getDonationAvailable();
+
+    @Query("SELECT * FROM donation_table WHERE status = 1")
+    LiveData<List<Donation>> getDonationDone();
+
     @Query("SELECT * FROM donation_table")
     LiveData<List<Donation>> getAll();
 }

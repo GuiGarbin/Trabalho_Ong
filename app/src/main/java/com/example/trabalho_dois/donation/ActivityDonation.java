@@ -3,6 +3,8 @@ package com.example.trabalho_dois.donation;
 import android.content.Intent;
 import android.os.Bundle;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.LiveData;
@@ -17,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ActivityDonation extends AppCompatActivity implements ClickListenerDonation {
+    private ActivityResultLauncher<Intent> launcher;
     private RecyclerView recyclerView;
     private List<Donation> donationList = new ArrayList<>();
     private DonationAdapter donationAdapter;
@@ -25,7 +28,17 @@ public class ActivityDonation extends AppCompatActivity implements ClickListener
     protected void onCreate(Bundle saveInstanced){
         super.onCreate(saveInstanced);
         setContentView(R.layout.activity_donation);
+        initializeLauncher();
         configs();
+    }
+
+    private void initializeLauncher() {
+        launcher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    // LiveData atualizará a lista automaticamente
+                }
+        );
     }
 
     private void observerData(){
@@ -53,7 +66,9 @@ public class ActivityDonation extends AppCompatActivity implements ClickListener
 
     @Override
     public void onClickListenerDonation(Donation donation) {
-
+        Intent intent = new Intent(this, ActivityDonateNecessity.class);
+        intent.putExtra("DOACAO", donation);
+        launcher.launch(intent);
     }
 
     @Override

@@ -14,14 +14,26 @@ public class Donation implements Serializable {
     private Date date;
     private int quantity;
     private int status;
+    public static  final int STATUS_AVAILABLE = 0;
+    public static final int STATUS_DONE=1;
+    private int idNecessity;
 
     public Donation(String name, int quantity) {
         this.name = name;
         this.quantity = quantity;
+        this.id = STATUS_AVAILABLE;
     }
 
     public int getId() {
         return id;
+    }
+
+    public int getIdNecessity() {
+        return idNecessity;
+    }
+
+    public void setIdNecessity(int idNecessity) {
+        this.idNecessity = idNecessity;
     }
 
     public void setId(int id) {
