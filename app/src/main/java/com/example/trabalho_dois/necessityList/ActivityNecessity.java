@@ -101,7 +101,6 @@ public class ActivityNecessity extends AppCompatActivity implements ClickListene
 
     @Override
     public void onClickListenerNecessity(Necessity necessity) {
-
         new AlertDialog.Builder(this)
                 .setTitle("Gerenciar Solicitação")
                 .setMessage("O que deseja fazer com: " + necessity.getName() + "?")
