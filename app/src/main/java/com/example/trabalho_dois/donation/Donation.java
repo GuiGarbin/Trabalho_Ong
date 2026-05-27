@@ -1,6 +1,7 @@
 package com.example.trabalho_dois.donation;
 
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
 import java.io.Serializable;
@@ -23,6 +24,9 @@ public class Donation implements Serializable {
         this.quantity = quantity;
         this.id = STATUS_AVAILABLE;
     }
+
+    @Ignore
+    public Donation(){}
 
     public int getId() {
         return id;

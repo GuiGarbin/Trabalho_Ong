@@ -1,5 +1,6 @@
 package com.example.trabalho_dois.donation;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -13,6 +14,8 @@ public class AddDonation extends AppCompatActivity {
     private EditText name;
     private EditText quantity;
     private Button buttonSave;
+    private Donation donation;
+    private Donation editDonation;
 
     @Override
     protected void onCreate(Bundle savedInstance){
@@ -24,6 +27,12 @@ public class AddDonation extends AppCompatActivity {
     private void configs(){
         name = findViewById(R.id.add_name_donation);
         quantity = findViewById(R.id.add_quantity_donation);
+        donation = (Donation) getIntent().getSerializableExtra("NOVO_ITEM");
+        editDonation = (Donation) getIntent().getSerializableExtra("OBJETO_PARA_EDITAR");
+        if(editDonation!=null){
+            name.setText(editDonation.getName());
+            quantity.setText(String.valueOf(editDonation.getQuantity()));
+        }
         configButton();
     }
 
@@ -33,17 +42,38 @@ public class AddDonation extends AppCompatActivity {
             if(checkInfo()){
                 saveDonation();
             }
-            setResult(RESULT_OK);
-            finish();
         });
     }
 
     private void saveDonation(){
+        String nameS = name.getText().toString().trim();
+        String quantityS = quantity.getText().toString().trim();
+        int quan = Integer.parseInt(quantityS);
+        if(donation!=null){
+            donation.setName(nameS);
+            donation.setQuantity(quan);
+            Intent intent = new Intent();
+            intent.putExtra("ITEM_DEVOLVIDO", donation);
+            runOnUiThread(()-> {
+                setResult(RESULT_OK, intent);
+                finish();
+            });
+            return;
+        } else if(editDonation!=null){
+            editDonation.setName(nameS);
+            editDonation.setQuantity(quan);
+            new Thread(()->{
+                DataBase.getInstance(this).donationDAO().update(editDonation);
+                runOnUiThread(this::finish);
+            }).start();
+            return;
+        }
         new Thread(()-> {
-            String nameS = name.getText().toString().trim();
-            String quantityS = quantity.getText().toString().trim();
-            int quan = Integer.parseInt(quantityS);
             DataBase.getInstance(this).donationDAO().insert(new Donation(nameS, quan));
+            runOnUiThread(()-> {
+                setResult(RESULT_OK);
+                finish();
+            });
         }).start();
     }
 

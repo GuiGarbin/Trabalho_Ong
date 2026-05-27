@@ -33,6 +33,7 @@
         <activity android:name=".necessityList.ActivityRequired"/>
         <activity android:name=".donation.ActivityDonation"/>
         <activity android:name=".donation.ActivityDonateNecessity"/>
+        <activity android:name=".necessityList.AddRequestNecessity"/>
     </application>
 
 </manifest>

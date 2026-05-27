@@ -12,25 +12,41 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.trabalho_dois.R;
+import com.example.trabalho_dois.donation.AddDonation;
+import com.example.trabalho_dois.donation.ClickListenerDonation;
+import com.example.trabalho_dois.donation.Donation;
+import com.example.trabalho_dois.donation.DonationAdapter;
 import com.example.trabalho_dois.repository.DataBase;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
-public class AddRequestNecessity extends AppCompatActivity implements ClickListenerNecessity{
+public class AddRequestNecessity extends AppCompatActivity implements ClickListenerNecessity, ClickListenerDonation {
     private ActivityResultLauncher<Intent> launcher;
     private RecyclerView recyclerView;
     private NecessityAdapter necessityAdapter;
+    private DonationAdapter donationAdapter;
+    private List<Donation> donationList = new ArrayList<>();
     private List<Necessity> necessityList = new ArrayList<>();
     private Button button_add_item;
     private Button button_save_request;
+    private String userRole;
 
     @Override
     protected void onCreate(Bundle savedInstance){
         super.onCreate(savedInstance);
         setContentView(R.layout.activity_do_request);
         initializeLauncher();
-        configs();
+        userRole  = getIntent().getStringExtra("USER");
+        configButton();
+        if("donor".equals(userRole)){
+            configsDonation();
+        } else if("family".equals(userRole)){
+            configsNecessity();
+        } else {
+            finish();
+        }
     }
 
     @Override
@@ -38,9 +54,14 @@ public class AddRequestNecessity extends AppCompatActivity implements ClickListe
         super.onResume();
     }
 
-    private void configs(){
-        configButton();
+    private void configsDonation(){
+        donationAdapter = new DonationAdapter(this, donationList, this);
+        recyclerView = findViewById(R.id.recycler_request);
+        recyclerView.setAdapter(donationAdapter);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+    }
 
+    private void configsNecessity(){
         necessityAdapter = new NecessityAdapter(this, necessityList, this);
         recyclerView = findViewById(R.id.recycler_request);
         recyclerView.setAdapter(necessityAdapter);
@@ -50,44 +71,77 @@ public class AddRequestNecessity extends AppCompatActivity implements ClickListe
     private void configButton(){
         button_add_item = findViewById(R.id.button_add_item_request);
         button_add_item.setOnClickListener(v-> {
-            Intent intent = new Intent(this, AddNecessity.class);
-            intent.putExtra("NOVO_ITEM", new Necessity());
-            launcher.launch(intent);
+            if(userRole.equals("family")){
+                Intent intent = new Intent(this, AddNecessity.class);
+                intent.putExtra("NOVO_ITEM", new Necessity());
+                launcher.launch(intent);
+            } else if (userRole.equals("donor")) {
+                Intent intent = new Intent(this, AddDonation.class);
+                intent.putExtra("NOVO_ITEM", new Donation());
+                launcher.launch(intent);
+            }
         });
 
         button_save_request = findViewById(R.id.button_save_request);
         button_save_request.setOnClickListener(v-> {
-            if(!necessityList.isEmpty()){
-                saveRequest();
-            } else {
-                finish();
+            if(userRole.equals("family")){
+                if(!necessityList.isEmpty()){
+                    saveRequest();
+                } else {
+                    finish();
+                }
+            } else if(userRole.equals("donor")) {
+                if(!donationList.isEmpty()){
+                    saveRequest();
+                } else {
+                    finish();
+                }
             }
+
         });
     }
 
     private void saveRequest(){
-        new Thread(()-> {
-            int id = getIntent().getIntExtra("ID", -1);
-            for(Necessity n : necessityList){
-                n.setIdFamily(id);
-                n.setStatus(Necessity.STATUS_ASKED);
-                DataBase.getInstance(this).necessityDAO().insert(n);
-            }
-            runOnUiThread(this::finish);
-        }).start();
+        if(userRole.equals("family")){
+            new Thread(()-> {
+                int id = getIntent().getIntExtra("ID", -1);
+                for(Necessity n : necessityList){
+                    n.setIdFamily(id);
+                    n.setStatus(Necessity.STATUS_ASKED);
+                    DataBase.getInstance(this).necessityDAO().insert(n);
+                }
+                runOnUiThread(this::finish);
+            }).start();
+        } else if(userRole.equals("donor")){
+            new Thread(()-> {
+                for(Donation d : donationList){
+                    DataBase.getInstance(this).donationDAO().insert(d);
+                }
+                runOnUiThread(this::finish);
+            }).start();
+        }
+
     }
 
     private void initializeLauncher() {
         launcher = registerForActivityResult(
                 new ActivityResultContracts.StartActivityForResult(),
                 result -> {
-                    if(result.getResultCode()==RESULT_OK){
+                    if(result.getResultCode()==RESULT_OK && userRole.equals("family")){
                         Necessity itemDevolvido = (Necessity) result.getData().getSerializableExtra("ITEM_DEVOLVIDO");
                         if(itemDevolvido!=null){
                             if(!necessityList.contains(itemDevolvido)){
                                 necessityList.add(itemDevolvido);
                             }
                             necessityAdapter.notifyDataSetChanged();
+                        }
+                    } else if (result.getResultCode() == RESULT_OK && userRole.equals("donor")) {
+                        Donation itemDevolvido = (Donation) result.getData().getSerializableExtra("ITEM_DEVOLVIDO");
+                        if(itemDevolvido!=null){
+                            if(!donationList.contains(itemDevolvido)){
+                                donationList.add(itemDevolvido);
+                            }
+                            donationAdapter.notifyDataSetChanged();
                         }
                     }
                 }
@@ -115,5 +169,22 @@ public class AddRequestNecessity extends AppCompatActivity implements ClickListe
     @Override
     public void onPointerCaptureChanged(boolean hasCapture) {
         super.onPointerCaptureChanged(hasCapture);
+    }
+
+    @Override
+    public void onClickListenerDonation(Donation donation) {
+        new AlertDialog.Builder(this)
+                .setTitle("Gerenciar Doacao")
+                .setMessage("O que deseja fazer com: " + donation.getName() + "?")
+                .setPositiveButton("Excluir", (dialog, which) -> {
+                    donationList.remove(donation);
+                    donationAdapter.notifyDataSetChanged();
+                })
+                .setNegativeButton("Editar", (dialog, which) -> {
+                    Intent intent = new Intent(this, AddDonation.class);
+                    intent.putExtra("OBJETO_PARA_EDITAR", donation);
+                    launcher.launch(intent);
+                })
+                .show();
     }
 }

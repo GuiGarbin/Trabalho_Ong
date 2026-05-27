@@ -18,6 +18,7 @@ import com.example.trabalho_dois.donation.ClickListenerDonation;
 import com.example.trabalho_dois.donation.Donation;
 import com.example.trabalho_dois.donation.DonationAdapter;
 import com.example.trabalho_dois.necessityList.AddNecessity;
+import com.example.trabalho_dois.necessityList.AddRequestNecessity;
 import com.example.trabalho_dois.necessityList.ClickListenerNecessity;
 import com.example.trabalho_dois.necessityList.Necessity;
 import com.example.trabalho_dois.necessityList.NecessityAdapter;
@@ -107,7 +108,7 @@ public class FamiliesActivity extends AppCompatActivity implements ClickListener
     private void configButton() {
         buttonAddSolicitation = findViewById(R.id.button_add_solicitation);
         buttonAddSolicitation.setOnClickListener(v -> {
-            Intent intent = new Intent(this, AddNecessity.class);
+            Intent intent = new Intent(this, AddRequestNecessity.class);
             intent.putExtra("USER", "family");
             intent.putExtra("ID", user.getOwnerId());
             launcher.launch(intent);

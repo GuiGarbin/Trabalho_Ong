@@ -103,6 +103,7 @@ public class DonnorActive extends AppCompatActivity implements ClickListenerNece
         buttonAddDonation = findViewById(R.id.button_add_donation);
         buttonAddDonation.setOnClickListener(v -> {
             Intent intent = new Intent(this, AddDonation.class);
+            intent.putExtra("USER", "donor");
             launcher.launch(intent);
         });
 
