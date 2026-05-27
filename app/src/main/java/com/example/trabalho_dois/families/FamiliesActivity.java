@@ -7,6 +7,7 @@ import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -31,6 +32,9 @@ public class FamiliesActivity extends AppCompatActivity implements ClickListener
     private TextView beneficiaryName;
     private RecyclerView recyclerViewDonation;
     private List<Donation> donationList = new ArrayList<>();
+    private List<Necessity> necessityListDelivered = new ArrayList<>();
+    private NecessityAdapter necessityAdapterDelivered;
+    private RecyclerView recyclerViewDelivered;
     private DonationAdapter donationAdapter;
     private Button buttonAddSolicitation;
     private RecyclerView recyclerViewSolicitation;
@@ -51,8 +55,7 @@ public class FamiliesActivity extends AppCompatActivity implements ClickListener
         DataBase db = DataBase.getInstance(this);
         if (user == null) return;
 
-        // Observa as doações
-        db.donationDAO().getAll().observe(this, list -> {
+        db.donationDAO().getDonationAvailable().observe(this, list -> {
             if (list != null) {
                 donationList.clear();
                 donationList.addAll(list);
@@ -60,12 +63,19 @@ public class FamiliesActivity extends AppCompatActivity implements ClickListener
             }
         });
 
-        // Observa as solicitações da família usando ownerId (ID da Família no banco)
         db.necessityDAO().getSolicitation(user.getOwnerId()).observe(this, list -> {
             if (list != null) {
                 necessityList.clear();
                 necessityList.addAll(list);
                 necessityAdapter.notifyDataSetChanged();
+            }
+        });
+
+        db.necessityDAO().getDelivered(user.getOwnerId()).observe(this, list-> {
+            if(list != null){
+                necessityListDelivered.clear();
+                necessityListDelivered.addAll(list);
+                necessityAdapterDelivered.notifyDataSetChanged();
             }
         });
     }
@@ -87,6 +97,11 @@ public class FamiliesActivity extends AppCompatActivity implements ClickListener
         recyclerViewSolicitation = findViewById(R.id.recycler_solicitations);
         recyclerViewSolicitation.setAdapter(necessityAdapter);
         recyclerViewSolicitation.setLayoutManager(new LinearLayoutManager(this));
+
+        necessityAdapterDelivered = new NecessityAdapter(this, necessityListDelivered, this);
+        recyclerViewDelivered = findViewById(R.id.recycler_solicitations_delivered);
+        recyclerViewDelivered.setAdapter(necessityAdapterDelivered);
+        recyclerViewDelivered.setLayoutManager(new LinearLayoutManager(this));
     }
 
     private void configButton() {
@@ -112,5 +127,17 @@ public class FamiliesActivity extends AppCompatActivity implements ClickListener
     public void onClickListenerDonation(Donation donation) {}
 
     @Override
-    public void onClickListenerNecessity(Necessity necessity) {}
+    public void onClickListenerNecessity(Necessity necessity) {
+        if(necessity.getStatus()==Necessity.STATUS_SENT){
+            new AlertDialog.Builder(this)
+                    .setTitle("Gerenciar Solicitação")
+                    .setMessage("Voce recebeu: " + necessity.getName() + "?")
+                    .setPositiveButton("Sim", (dialog, which) -> {
+                        new Thread(() -> {
+                            necessity.setStatus(Necessity.STATUS_DONE);
+                            DataBase.getInstance(this).necessityDAO().update(necessity);
+                        }).start();
+                    }).show();
+        }
+    }
 }

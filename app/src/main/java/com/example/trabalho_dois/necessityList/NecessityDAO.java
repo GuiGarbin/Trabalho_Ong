@@ -21,8 +21,14 @@ public interface NecessityDAO {
     @Delete
     void delete(Necessity necessity);
 
-    @Query("SELECT * FROM necessity_table WHERE idFamily = :idFamily")
+    @Query("SELECT * FROM necessity_table WHERE idFamily = :idFamily AND status = 0")
     LiveData<List<Necessity>> getSolicitation(int idFamily);
+
+    @Query("SELECT * FROM necessity_table WHERE idFamily = :idFamily AND status = 2")
+    LiveData<List<Necessity>> getDelivered(int idFamily);
+
+    @Query("SELECT * FROM necessity_table WHERE idFamily = :idFamily")
+    LiveData<List<Necessity>> getAllFromFamily(int idFamily);
 
     @Query("SELECT * FROM necessity_table WHERE status=0 ORDER BY urgencyLevel DESC LIMIT 5")
     LiveData<List<Necessity>> getFiveAsked();

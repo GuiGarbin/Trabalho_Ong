@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.trabalho_dois.MainActivity;
 import com.example.trabalho_dois.R;
+import com.example.trabalho_dois.necessityList.ActivityNecessity;
 import com.example.trabalho_dois.necessityList.AddNecessity;
 import com.example.trabalho_dois.repository.DataBase;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -86,6 +87,11 @@ public class ActivityFamiliesAdmin extends AppCompatActivity implements ClickLis
                 .setNegativeButton("Editar", (dialog, which) -> {
                     Intent intent = new Intent(this, AddFamily.class);
                     intent.putExtra("OBJETO_PARA_EDITAR", family);
+                    startActivity(intent);
+                }).setNeutralButton("Vizualizar", (dialog, which)-> {
+                    Intent intent = new Intent(this, ActivityNecessity.class);
+                    intent.putExtra("type", "VISUALIZE");
+                    intent.putExtra("id", family.getId());
                     startActivity(intent);
                 })
                 .show();

@@ -53,7 +53,10 @@ public class ActivityNecessity extends AppCompatActivity implements ClickListene
         } else if("REQUIRED".equals(type)) {
             liveData = db.necessityDAO().getAllAsked();
             addNecessity.setVisibility(View.GONE);
-        } else {
+        } else if("VISUALIZE".equals(type)){
+            liveData = db.necessityDAO().getAllFromFamily(getIntent().getIntExtra("id", -1));
+            addNecessity.setVisibility(View.GONE);
+        }else {
             liveData = db.necessityDAO().getAll();
         }
 
