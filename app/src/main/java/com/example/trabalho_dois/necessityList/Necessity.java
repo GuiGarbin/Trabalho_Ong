@@ -31,6 +31,9 @@ public class Necessity implements Serializable {
         this.idFamily = -1;
     }
 
+    @Ignore
+    public Necessity(){}
+
     //metodo usado pela familie, precisa passar pelo admin para mudar status
     @Ignore
     public Necessity(String name, int quantity, int idFamily) {

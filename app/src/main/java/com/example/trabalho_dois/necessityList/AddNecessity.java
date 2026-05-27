@@ -1,5 +1,6 @@
 package com.example.trabalho_dois.necessityList;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -21,6 +22,7 @@ public class AddNecessity extends AppCompatActivity {
     private String userType;
     private int quantity;
     private Necessity editNecessity;
+    private Necessity newNecessity;
     @Override
     protected void onCreate(Bundle savedIntence){
         super.onCreate(savedIntence);
@@ -31,6 +33,7 @@ public class AddNecessity extends AppCompatActivity {
     private void configs(){
         configButton();
         editNecessity = (Necessity) getIntent().getSerializableExtra("OBJETO_PARA_EDITAR");
+        newNecessity = (Necessity) getIntent().getSerializableExtra("NOVO_ITEM");
         necessityName = findViewById(R.id.edit_text_add_necessity);
         urgencyLevel = findViewById(R.id.edit_text_add_urgency_level);
         quantityEditText = findViewById(R.id.edit_text_add_quantity);
@@ -74,15 +77,28 @@ public class AddNecessity extends AppCompatActivity {
                 editNecessity.setUrgencyLevel(urgency);
                 editNecessity.setQuantity(quantity);
                 DataBase.getInstance(this).necessityDAO().update(editNecessity);
-                finish();
+                runOnUiThread(this::finish);
             }
+
             if(userType.equals("family")){
 
                 int id = getIntent().getIntExtra("ID", -1);
                 if(id!=-1){
-                    DataBase.getInstance(this).necessityDAO().insert(
-                            new Necessity(name, quantity, id)
-                    );
+                    if(newNecessity!=null) {
+                        newNecessity.setName(name);
+                        newNecessity.setQuantity(quantity);
+                        newNecessity.setIdFamily(id);
+                        Intent intent = new Intent();
+                        intent.putExtra("ITEM_DEVOLVIDO", newNecessity);
+                        runOnUiThread(()-> {
+                            setResult(RESULT_OK, intent);
+                            finish();
+                        });
+                        return;
+                    }
+//                    DataBase.getInstance(this).necessityDAO().insert(
+//                            new Necessity(name, quantity, id)
+//                    );
                 } else {
                     runOnUiThread(()->{
                         Toast.makeText(this, "Erro ao cadastrar a solicitacao", Toast.LENGTH_SHORT).show();
@@ -95,8 +111,10 @@ public class AddNecessity extends AppCompatActivity {
                         new Necessity(name,quantity, urgency, data)
                 );
             }
-            setResult(RESULT_OK);
-            finish();
+            runOnUiThread(()-> {
+                setResult(RESULT_OK);
+                finish();
+            });
         }).start();
     }
 
