@@ -81,13 +81,13 @@ public class AddNecessity extends AppCompatActivity {
             }
 
             if(userType.equals("family")){
-
                 int id = getIntent().getIntExtra("ID", -1);
                 if(id!=-1){
                     if(newNecessity!=null) {
                         newNecessity.setName(name);
                         newNecessity.setQuantity(quantity);
                         newNecessity.setIdFamily(id);
+                        newNecessity.setDate(new Date());
                         Intent intent = new Intent();
                         intent.putExtra("ITEM_DEVOLVIDO", newNecessity);
                         runOnUiThread(()-> {

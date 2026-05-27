@@ -17,6 +17,7 @@ import com.example.trabalho_dois.donation.AddDonation;
 import com.example.trabalho_dois.donation.ClickListenerDonation;
 import com.example.trabalho_dois.donation.Donation;
 import com.example.trabalho_dois.donation.DonationAdapter;
+import com.example.trabalho_dois.necessityList.AddRequestNecessity;
 import com.example.trabalho_dois.necessityList.ClickListenerNecessity;
 import com.example.trabalho_dois.necessityList.Necessity;
 import com.example.trabalho_dois.necessityList.NecessityAdapter;
@@ -102,7 +103,7 @@ public class DonnorActive extends AppCompatActivity implements ClickListenerNece
     private void configButton() {
         buttonAddDonation = findViewById(R.id.button_add_donation);
         buttonAddDonation.setOnClickListener(v -> {
-            Intent intent = new Intent(this, AddDonation.class);
+            Intent intent = new Intent(this, AddRequestNecessity.class);
             intent.putExtra("USER", "donor");
             launcher.launch(intent);
         });

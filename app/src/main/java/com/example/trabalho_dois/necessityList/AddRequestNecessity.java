@@ -32,6 +32,7 @@ public class AddRequestNecessity extends AppCompatActivity implements ClickListe
     private Button button_add_item;
     private Button button_save_request;
     private String userRole;
+    private int idFamily;
 
     @Override
     protected void onCreate(Bundle savedInstance){
@@ -39,6 +40,7 @@ public class AddRequestNecessity extends AppCompatActivity implements ClickListe
         setContentView(R.layout.activity_do_request);
         initializeLauncher();
         userRole  = getIntent().getStringExtra("USER");
+        idFamily = getIntent().getIntExtra("ID", -1);
         configButton();
         if("donor".equals(userRole)){
             configsDonation();
@@ -74,6 +76,8 @@ public class AddRequestNecessity extends AppCompatActivity implements ClickListe
             if(userRole.equals("family")){
                 Intent intent = new Intent(this, AddNecessity.class);
                 intent.putExtra("NOVO_ITEM", new Necessity());
+                intent.putExtra("USER", "family");
+                intent.putExtra("ID", idFamily);
                 launcher.launch(intent);
             } else if (userRole.equals("donor")) {
                 Intent intent = new Intent(this, AddDonation.class);
@@ -104,9 +108,8 @@ public class AddRequestNecessity extends AppCompatActivity implements ClickListe
     private void saveRequest(){
         if(userRole.equals("family")){
             new Thread(()-> {
-                int id = getIntent().getIntExtra("ID", -1);
                 for(Necessity n : necessityList){
-                    n.setIdFamily(id);
+                    n.setIdFamily(idFamily);
                     n.setStatus(Necessity.STATUS_ASKED);
                     DataBase.getInstance(this).necessityDAO().insert(n);
                 }
