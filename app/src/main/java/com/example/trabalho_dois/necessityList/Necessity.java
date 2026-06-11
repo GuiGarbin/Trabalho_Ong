@@ -13,6 +13,7 @@ public class Necessity implements Serializable {
     private int id;
     private String name;
     private Date date;
+    private Date deadline;
     private int urgencyLevel;
     private int quantity;
     public static final int STATUS_ASKED = 0;
@@ -53,6 +54,17 @@ public class Necessity implements Serializable {
         this.status = STATUS_NEEDED;
         this.idFamily = -1;
     }
+
+    @Ignore
+    public Necessity(String name, int quantity, int idFamily,Date date, Date deadline) {
+        this.name = name;
+        this.quantity = quantity;
+        this.status = STATUS_ASKED;
+        this.idFamily = idFamily;
+        this.date = date;
+        this.deadline = deadline;
+    }
+
     public int getQuantity() {
         return quantity;
     }
@@ -107,5 +119,13 @@ public class Necessity implements Serializable {
 
     public void setIdFamily(int idFamily) {
         this.idFamily = idFamily;
+    }
+
+    public Date getDeadline() {
+        return deadline;
+    }
+
+    public void setDeadline(Date deadline) {
+        this.deadline = deadline;
     }
 }

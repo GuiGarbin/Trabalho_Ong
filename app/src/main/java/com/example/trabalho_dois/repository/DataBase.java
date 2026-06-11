@@ -19,7 +19,7 @@ import com.example.trabalho_dois.user.User;
 import com.example.trabalho_dois.user.UserDAO;
 
 @Database(entities = {Necessity.class, Families.class, Donation.class, User.class, Donnor.class},
-        version = 12, exportSchema=false)
+        version = 13, exportSchema=false)
 @TypeConverters({Converter.class})
 public abstract class DataBase extends RoomDatabase{
 

@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@color/black">
+    android:background="@color/light_gray">
 
     <TextView
         android:id="@+id/name_item_history"
@@ -13,6 +13,8 @@
         app:layout_constraintStart_toStartOf="parent"
         android:text="item"
         android:textColor="@color/white"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="6dp"
         />
 
     <TextView
@@ -23,6 +25,7 @@
         app:layout_constraintStart_toStartOf="parent"
         android:text="beneficiado"
         android:textColor="@color/white"
+        android:layout_marginStart="12dp"
         />
 
     <TextView
@@ -34,6 +37,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         android:text="12/02/2026"
         android:textColor="@color/white"
+        android:layout_marginEnd="12dp"
         />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

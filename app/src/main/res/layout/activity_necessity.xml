@@ -13,7 +13,24 @@
         android:src="@drawable/baseline_arrow_back_24"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="12dp"
         android:background="@color/gray"
+        />
+
+    <TextView
+        android:id="@+id/header_activity_necessity"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@+id/button_back_activity_necessity"
+        android:text="Lista de necessidades"
+        android:textColor="@color/white"
+        android:background="@color/gray"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginTop="12dp"
+        android:textSize="24dp"
+        android:textAlignment="center"
         />
 
     <androidx.recyclerview.widget.RecyclerView
@@ -21,7 +38,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         tools:listitem="@layout/item_recycler_necessity"
-        app:layout_constraintTop_toBottomOf="@id/button_back_activity_necessity"
+        app:layout_constraintTop_toBottomOf="@id/header_activity_necessity"
+        android:background="@color/gray"
+        android:layout_margin="12dp"
         />
 
 

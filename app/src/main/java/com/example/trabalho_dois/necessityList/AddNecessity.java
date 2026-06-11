@@ -1,5 +1,6 @@
 package com.example.trabalho_dois.necessityList;
 
+import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -12,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.trabalho_dois.R;
 import com.example.trabalho_dois.repository.DataBase;
 
+import java.util.Calendar;
 import java.util.Date;
 
 public class AddNecessity extends AppCompatActivity {
@@ -19,6 +21,7 @@ public class AddNecessity extends AppCompatActivity {
     private EditText necessityName;
     private EditText urgencyLevel;
     private EditText quantityEditText;
+    private EditText deadlineEditText;
     private String userType;
     private int quantity;
     private Necessity editNecessity;
@@ -37,6 +40,14 @@ public class AddNecessity extends AppCompatActivity {
         necessityName = findViewById(R.id.edit_text_add_necessity);
         urgencyLevel = findViewById(R.id.edit_text_add_urgency_level);
         quantityEditText = findViewById(R.id.edit_text_add_quantity);
+        deadlineEditText = findViewById(R.id.edit_text_deadline);
+        deadlineEditText.setOnClickListener(V-> {
+            Calendar cal = Calendar.getInstance();
+            new DatePickerDialog(this, (view, year, month, day) -> {
+                String dataFormat = String.format("%02d/%02d/%d", day, month+1, year);
+                deadlineEditText.setText(dataFormat);
+            }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show();
+        });
         userType = getIntent().getStringExtra("USER");
         if(userType==null){
             userType = "admin";

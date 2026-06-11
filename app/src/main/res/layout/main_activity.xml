@@ -7,7 +7,7 @@
 
     <TextView
         android:id="@+id/select_profile_main"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -15,34 +15,58 @@
         android:text="Bem vindo ao AppDoa"
         android:textColor="@color/white"
         android:textSize="24dp"
+        android:textAlignment="center"
         android:layout_margin="12dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:background="@color/gray"
         />
 
-    <Button
-        android:id="@+id/button_have_login"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@color/black"
-        android:text="Ja possuo conta"
-        android:textColor="@color/white"
+    <LinearLayout
+        android:id="@+id/linear_main"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         app:layout_constraintTop_toBottomOf="@id/select_profile_main"
-        app:layout_constraintBottom_toTopOf="@id/button_create_profile"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        />
-
-    <Button
-        android:id="@+id/button_create_profile"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@color/black"
-        android:text="Criar cadastro"
-        android:textColor="@color/white"
-        app:layout_constraintTop_toBottomOf="@id/button_have_login"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        />
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="38dp"
+        android:background="@color/gray"
+        >
+
+        <Button
+            android:id="@+id/button_have_login"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/light_gray"
+            android:text="Ja possuo conta"
+            android:textColor="@color/white"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginBottom="48dp"
+            android:padding="20dp"
+            android:elevation="8dp"
+            />
+
+        <Button
+            android:id="@+id/button_create_profile"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/light_gray"
+            android:text="Criar cadastro"
+            android:textColor="@color/white"
+            android:layout_marginTop="48dp"
+            android:padding="20dp"
+            android:elevation="8dp"
+            />
+
+    </LinearLayout>
+
+
 
 
 
