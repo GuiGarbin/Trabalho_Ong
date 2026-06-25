@@ -5,77 +5,104 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/black">
 
-    <EditText
-        android:id="@+id/title_add_necessity"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:text="Adicionar necessidade"
-        android:textColor="@color/white"
-        android:textSize="24dp"
-        />
+        android:orientation="vertical"
+        android:layout_marginTop="26dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:background="@color/gray"
+        android:gravity="center"
+        android:paddingBottom="12dp"
+        >
 
-    <EditText
-        android:id="@+id/edit_text_add_necessity"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/title_add_necessity"
-        android:hint="item"
-        android:textColorHint="@color/gray"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        />
+        <EditText
+            android:id="@+id/title_add_necessity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:text="Adicionar necessidade"
+            android:textColor="@color/white"
+            android:textSize="24dp"
+            android:layout_marginTop="12dp"
 
-    <EditText
-        android:id="@+id/edit_text_add_urgency_level"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/edit_text_add_necessity"
-        android:hint="nivel de urgencia"
-        android:inputType="number"
-        android:textColorHint="@color/gray"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        />
+            />
 
-    <EditText
-        android:id="@+id/edit_text_add_quantity"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/edit_text_add_urgency_level"
-        android:hint="quantidade"
-        android:inputType="number"
-        android:textColorHint="@color/gray"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        />
+        <EditText
+            android:id="@+id/edit_text_add_necessity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/title_add_necessity"
+            android:hint="item"
+            android:textColorHint="@color/light_gray"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="12dp"
 
-    <EditText
-        android:id="@+id/edit_text_deadline"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/edit_text_add_quantity"
-        android:hint="data limite"
-        android:textColorHint="@color/gray"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:inputType="date"
-        android:focusable="false"
-        android:clickable="true"
-        />
+            />
+
+        <EditText
+            android:id="@+id/edit_text_add_urgency_level"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/edit_text_add_necessity"
+            android:hint="nivel de urgencia"
+            android:inputType="number"
+            android:textColorHint="@color/light_gray"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="12dp"
+
+            />
+
+        <EditText
+            android:id="@+id/edit_text_add_quantity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/edit_text_add_urgency_level"
+            android:hint="quantidade"
+            android:inputType="number"
+            android:textColorHint="@color/light_gray"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="12dp"
+
+            />
+
+        <EditText
+            android:id="@+id/edit_text_deadline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/edit_text_add_quantity"
+            android:hint="data limite"
+            android:textColorHint="@color/light_gray"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:inputType="date"
+            android:focusable="false"
+            android:clickable="true"
+            android:layout_marginTop="12dp"
+
+            />
+
+    </LinearLayout>
+
+
 
     <Button
         android:id="@+id/button_save_necessity"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/edit_text_deadline"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:backgroundTint="@color/gray"
         android:text="Salvar"
+        android:layout_marginBottom="24dp"
         />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

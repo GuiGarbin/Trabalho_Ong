@@ -6,11 +6,28 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/black">
 
+    <TextView
+        android:id="@+id/header_history"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Historico: "
+        android:textSize="24dp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@color/gray"
+        android:textColor="@color/white"
+        android:layout_margin="20dp"
+        android:padding="8dp"
+        />
+
     <androidx.recyclerview.widget.RecyclerView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         tools:listitem="@layout/item_recycler_history"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header_history"
+        android:layout_margin="20dp"
+        android:padding="8dp"
+        android:background="@color/gray"
         />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

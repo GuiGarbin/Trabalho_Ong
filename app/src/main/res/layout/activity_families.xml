@@ -8,14 +8,17 @@
 
     <TextView
         android:id="@+id/title_families_activity"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:text="Familias"
+        android:text="Familias: "
         android:textColor="@color/white"
         android:textSize="28dp"
+        android:layout_margin="20dp"
+        android:background="@color/gray"
+        android:padding="8dp"
         />
 
     <androidx.recyclerview.widget.RecyclerView
@@ -25,6 +28,9 @@
         app:layout_constraintTop_toBottomOf="@id/title_families_activity"
         app:layout_constraintStart_toStartOf="parent"
         tools:listitem="@layout/item_families"
+        android:background="@color/gray"
+        android:layout_margin="20dp"
+        android:padding="8dp"
         />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton

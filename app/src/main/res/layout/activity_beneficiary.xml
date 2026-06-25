@@ -63,13 +63,12 @@
                 android:id="@+id/recycler_donation_beneficiary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                tools:listitem="@layout/item_recycler_necessity"
-                app:layout_constraintTop_toBottomOf="@id/donation_available"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                tools:itemCount="5"
                 android:background="@color/gray"
-                />
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/donation_available"
+                tools:itemCount="5"
+                tools:listitem="@layout/item_recycler_necessity" />
 
             <LinearLayout
                 android:id="@+id/linear_layout_beneficiary"
