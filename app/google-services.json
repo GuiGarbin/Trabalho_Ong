@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1070988327720",
+    "project_id": "appdoa-4188c",
+    "storage_bucket": "appdoa-4188c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1070988327720:android:1367a1a500a01a1514ee1d",
+        "android_client_info": {
+          "package_name": "com.example.trabalho_dois"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzROMOwbdhlHkzJe3SN8RykjKldD5un1A"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

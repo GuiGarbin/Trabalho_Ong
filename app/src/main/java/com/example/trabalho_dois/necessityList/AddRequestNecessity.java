@@ -1,5 +1,8 @@
 package com.example.trabalho_dois.necessityList;
 
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
@@ -16,6 +19,7 @@ import com.example.trabalho_dois.donation.AddDonation;
 import com.example.trabalho_dois.donation.ClickListenerDonation;
 import com.example.trabalho_dois.donation.Donation;
 import com.example.trabalho_dois.donation.DonationAdapter;
+import com.example.trabalho_dois.firebase.NotificationLocal;
 import com.example.trabalho_dois.repository.DataBase;
 
 import java.util.ArrayList;
@@ -103,6 +107,20 @@ public class AddRequestNecessity extends AppCompatActivity implements ClickListe
             }
 
         });
+    }
+
+    private void doNotification(Context context, long dayRequest){
+        long timeAlarm = dayRequest - (24*60*60*1000);
+
+        Intent intent = new Intent(context, NotificationLocal.class);
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(
+                context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+        AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+
+        if(alarmManager!=null){
+            alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, timeAlarm, pendingIntent);
+        }
     }
 
     private void saveRequest(){
