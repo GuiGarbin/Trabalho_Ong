@@ -24,7 +24,6 @@ import com.example.trabalho_dois.repository.DataBase;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 public class AddRequestNecessity extends AppCompatActivity implements ClickListenerNecessity, ClickListenerDonation {
     private ActivityResultLauncher<Intent> launcher;
@@ -53,11 +52,6 @@ public class AddRequestNecessity extends AppCompatActivity implements ClickListe
         } else {
             finish();
         }
-    }
-
-    @Override
-    protected void onResume(){
-        super.onResume();
     }
 
     private void configsDonation(){
@@ -109,17 +103,23 @@ public class AddRequestNecessity extends AppCompatActivity implements ClickListe
         });
     }
 
-    private void doNotification(Context context, long dayRequest){
-        long timeAlarm = dayRequest - (24*60*60*1000);
+    private void scheduleDonationNotification(Donation donation) {
+        if (donation.getDate() == null) return;
 
-        Intent intent = new Intent(context, NotificationLocal.class);
+        Intent intent = new Intent(this, NotificationLocal.class);
         PendingIntent pendingIntent = PendingIntent.getBroadcast(
-                context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                this, donation.getId(), intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
         );
-        AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
 
-        if(alarmManager!=null){
-            alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, timeAlarm, pendingIntent);
+        AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+        if (alarmManager != null) {
+            long triggerTime = donation.getDate().getTime() - (24 * 60 * 60 * 1000);
+            
+            if (triggerTime < System.currentTimeMillis()) {
+                triggerTime = System.currentTimeMillis() + 10000;
+            }
+
+            alarmManager.set(AlarmManager.RTC_WAKEUP, triggerTime, pendingIntent);
         }
     }
 
@@ -136,12 +136,13 @@ public class AddRequestNecessity extends AppCompatActivity implements ClickListe
         } else if(userRole.equals("donor")){
             new Thread(()-> {
                 for(Donation d : donationList){
-                    DataBase.getInstance(this).donationDAO().insert(d);
+                    long id = DataBase.getInstance(this).donationDAO().insert(d);
+                    d.setId((int) id);
+                    scheduleDonationNotification(d);
                 }
                 runOnUiThread(this::finish);
             }).start();
         }
-
     }
 
     private void initializeLauncher() {
@@ -185,11 +186,6 @@ public class AddRequestNecessity extends AppCompatActivity implements ClickListe
                     launcher.launch(intent);
                 })
                 .show();
-    }
-
-    @Override
-    public void onPointerCaptureChanged(boolean hasCapture) {
-        super.onPointerCaptureChanged(hasCapture);
     }
 
     @Override

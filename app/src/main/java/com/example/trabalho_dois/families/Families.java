@@ -15,6 +15,11 @@ public class Families implements Serializable {
     private List<String> membersNames;
 
     @Ignore
+    public Families(){
+
+    }
+
+    @Ignore
     public Families(String familyName) {
         this.familyName = familyName;
     }

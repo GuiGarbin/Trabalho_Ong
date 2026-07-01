@@ -10,6 +10,9 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.PeriodicWorkRequest;
+import androidx.work.WorkManager;
 
 import com.example.trabalho_dois.MainActivity;
 import com.example.trabalho_dois.R;
@@ -19,6 +22,8 @@ import com.example.trabalho_dois.donation.Donation;
 import com.example.trabalho_dois.donation.DonationAdapter;
 import com.example.trabalho_dois.families.ActivityFamiliesAdmin;
 import com.example.trabalho_dois.families.Families;
+import com.example.trabalho_dois.firebase.BackupWorker;
+import com.example.trabalho_dois.firebase.FirebaseHelper;
 import com.example.trabalho_dois.necessityList.ActivityNecessity;
 import com.example.trabalho_dois.necessityList.ActivityRequired;
 import com.example.trabalho_dois.necessityList.AddNecessity;
@@ -31,15 +36,17 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 public class AdminActivity extends AppCompatActivity implements ClickListenerNecessity, ClickListenerDonation {
     private ActivityResultLauncher<Intent> launcher;
     private Button openNecessityList;
-    private Button openDoneList;
     private Button openDonationMade;
     private Button historyNecessity;
     private Button buttonFamilies;
     private Button openRequiredNecessity;
+    private Button buttonBackup;
+    private Button buttonRestore;
     private ImageButton buttonBack;
     private List<Necessity> necessityList = new ArrayList<>();
     private List<Necessity> necessityDoneList = new ArrayList<>();
@@ -53,15 +60,30 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
     private RecyclerView recyclerViewNeeded;
     private RecyclerView recyclerViewRequired;
     private RecyclerView recyclerViewDonation;
+    private FirebaseHelper firebaseHelper;
 
     @Override
     protected void onCreate(Bundle savedInstance) {
         super.onCreate(savedInstance);
         setContentView(R.layout.admin_activity);
-        //addFalseData();
+        
+        firebaseHelper = new FirebaseHelper(this);
+        
         initializeLauncher();
         config();
         observeData();
+        
+        schedulePeriodicBackup();
+    }
+
+    private void schedulePeriodicBackup() {
+        PeriodicWorkRequest backupRequest = new PeriodicWorkRequest.Builder(BackupWorker.class, 24, TimeUnit.HOURS)
+                .build();
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+                "backup_nuvem",
+                ExistingPeriodicWorkPolicy.KEEP,
+                backupRequest
+        );
     }
 
     private void observeData() {
@@ -181,7 +203,11 @@ public class AdminActivity extends AppCompatActivity implements ClickListenerNec
             launcher.launch(intent);
         });
 
+        buttonBackup = findViewById(R.id.button_backup);
+        buttonBackup.setOnClickListener(v -> firebaseHelper.backupData());
 
+        buttonRestore = findViewById(R.id.button_restore);
+        buttonRestore.setOnClickListener(v -> firebaseHelper.restoreData());
     }
 
     @Override

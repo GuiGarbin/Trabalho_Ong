@@ -13,12 +13,11 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-import com.example.trabalho_dois.admin.AdminActivity;
-import com.example.trabalho_dois.donnor.DonnorActive;
 import com.example.trabalho_dois.repository.DataBase;
 import com.example.trabalho_dois.user.CreateProfileActivity;
 import com.example.trabalho_dois.user.LoginActivity;
 import com.example.trabalho_dois.user.User;
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -41,10 +40,39 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle instancedSaved){
         super.onCreate(instancedSaved);
         setContentView(R.layout.main_activity);
+        User user = new User("guilherme", 1, "admin2", generateHash("admin"));
+        DataBase.getInstance(this).userDao().insert(user);
+        firebaseAuthAnonymously();
+        
         askPermition();
         initializeLauncher();
         config();
-        //test();
+    }
+
+    private String generateHash(String password) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] hash = digest.digest(password.getBytes(StandardCharsets.UTF_8));
+            StringBuilder hexString = new StringBuilder();
+            for (byte b : hash) {
+                hexString.append(String.format("%02x", b));
+            }
+            return hexString.toString();
+        } catch (NoSuchAlgorithmException e) {
+            e.printStackTrace();
+            return "";
+        }
+    }
+
+    private void firebaseAuthAnonymously() {
+        FirebaseAuth.getInstance().signInAnonymously()
+                .addOnCompleteListener(this, task -> {
+                    if (task.isSuccessful()) {
+                        Log.d("AUTH", "Login anônimo realizado com sucesso");
+                    } else {
+                        Log.e("AUTH", "Falha no login anônimo", task.getException());
+                    }
+                });
     }
 
     private void askPermition(){
@@ -55,33 +83,6 @@ public class MainActivity extends AppCompatActivity {
                 requestPermission.launch(Manifest.permission.POST_NOTIFICATIONS);
             }
         }
-    }
-
-    private void test() {
-        new Thread(() -> {
-            DataBase.getInstance(this).userDao().deleteAll();
-
-            String senhaTeste = "admin";
-            String passwordHashed = "";
-
-            try {
-                MessageDigest digest = MessageDigest.getInstance("SHA-256");
-                byte[] hash = digest.digest(senhaTeste.getBytes(StandardCharsets.UTF_8));
-                StringBuilder hexString = new StringBuilder();
-                for (byte b : hash) { hexString.append(String.format("%02x", b)); }
-                passwordHashed = hexString.toString();
-            } catch (NoSuchAlgorithmException e) {
-                e.printStackTrace();
-            }
-
-            User userTest = new User("gui", 1, "admin", passwordHashed);
-            DataBase.getInstance(this).userDao().insert(userTest);
-
-            runOnUiThread(() -> {
-                Intent intent = new Intent(this, LoginActivity.class);
-                startActivity(intent);
-            });
-        }).start();
     }
 
     private void config(){

@@ -26,6 +26,9 @@ public interface UserDAO {
     @Query("SELECT * FROM user_table")
     LiveData<List<User>> getAll();
 
+    @Query("SELECT * FROM user_table")
+    List<User> getAllList();
+
     @Query("SELECT * FROM user_table WHERE ownerId = :id")
     LiveData<List<User>> getWithId(int id);
 

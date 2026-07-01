@@ -34,4 +34,7 @@ public interface FamiliesDAO {
 
     @Query("DELETE FROM families_table")
     void deleteAll();
+
+    @Query("SELECT * FROM families_table")
+    List<Families> getAllList();
 }

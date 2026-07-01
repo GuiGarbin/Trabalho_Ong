@@ -32,4 +32,7 @@ public interface DonationDAO {
 
     @Query("SELECT * FROM donation_table")
     LiveData<List<Donation>> getAll();
+
+    @Query("SELECT * FROM donation_table")
+    List<Donation> getAllList();
 }

@@ -57,6 +57,9 @@ public interface NecessityDAO {
     @Query("SELECT * FROM necessity_table")
     LiveData<List<Necessity>> getAll();
 
+    @Query("SELECT * FROM necessity_table")
+    List<Necessity> getAllList();
+
     @Query("DELETE FROM necessity_table")
     void deleteAll();
 

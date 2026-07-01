@@ -51,7 +51,7 @@ public class DonnorActive extends AppCompatActivity implements ClickListenerNece
     private void observeData() {
         DataBase db = DataBase.getInstance(this);
 
-        // Observa as necessidades recentes (Top 5)
+        // Observa as necessidades recentes
         db.necessityDAO().getFiveNeeded().observe(this, list -> {
             if (list != null) {
                 necessityList.clear();
